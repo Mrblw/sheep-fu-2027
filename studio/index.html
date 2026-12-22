@@ -23,7 +23,8 @@ header{color:var(--ivory);padding:18px 0;flex:none;margin-top:0}
 .brand b{font:bold 12px/1.05 var(--serif);color:#fff7c8;background:#ca361f;box-shadow:inset 0 0 0 1px #ffd894,0 0 0 2px #c72a18;padding:3px 2px;writing-mode:vertical-rl;text-shadow:none}
 #mascot{width:1.68em;transform:rotate(-7deg)}#mascot svg,#teacher svg{display:block;width:100%;height:auto}
 nav{gap:10px}nav button{border-radius:36px;border:1px solid #ffeac24f;background:#08302750;height:40px;padding:0 15px;font-size:14px}
-#blind{color:#ffdc75}#sound{width:40px;padding:0}
+#blind{color:#ffdc75}#sound{min-width:6.4em;padding:0 12px}
+#sound[aria-pressed=true]{background:#ffe5a1;color:#183e35;border-color:#ffefce}
 main{display:grid;grid-template-columns:minmax(0,1fr) min(38cqw,456px);align-items:center;gap:min(4.3cqw,68px);flex:1}
 #mat{position:relative;width:min(100%,79dvh);aspect-ratio:1;justify-self:center;border:1px solid #c7edd143;border-radius:9px;isolation:isolate;background:linear-gradient(125deg,#28584b,#1b483e);box-shadow:0 15px 35px #071e1d55,0 3px 0 #17382e}
 #mat:before{background-size:5% 5%;background-image:linear-gradient(90deg,#d6f3cd2d 1px,transparent 1px),linear-gradient(#d6f3cd2d 1px,transparent 1px)}
@@ -87,7 +88,7 @@ h2{font-size:clamp(22px,2.2cqw,32px);margin:4px 0}
 #art .dash{animation:dash 1.8s linear infinite}@keyframes dash{to{stroke-dashoffset:-54}}
 @container desk (max-width:860px){
  header{padding:9px 0;width:92%}nav{gap:6px}nav button{height:34px;padding:0 10px;font-size:13px}
- #sound{width:34px}.brand{font-size:26px;gap:6px}#portrait span{display:none}
+ #sound{padding:0 9px}.brand{font-size:26px;gap:6px}#portrait span{display:none}
  main{display:flex;flex-direction:column;width:100%;gap:13px;justify-content:center}
  #mat{width:min(94cqw,52dvh,550px)}aside{width:min(94cqw,550px);padding:15px 18px;margin-bottom:16px}
  aside:before{height:17px;top:-9px}
@@ -105,6 +106,11 @@ h2{font-size:clamp(22px,2.2cqw,32px);margin:4px 0}
  #studio #work .minor button{font-size:13px}
 }
 @media(max-width:600px){#portrait{display:none}}
+@container desk (max-width:400px){
+ .brand{font-size:clamp(20px,6.2cqw,24px);gap:5px}
+ #portrait{display:none}
+ nav{gap:4px}nav button,#sound{padding:0 7px}
+}
 @media(max-height:795px){
  @container desk (max-width:860px){
   header{padding:6px 0}
@@ -141,7 +147,7 @@ h2{font-size:clamp(22px,2.2cqw,32px);margin:4px 0}
 </style></head>
 <body><div id="studio">
 <header><div class="brand"><div id="mascot"></div>画个福<b>丁未</b></div>
-<nav><button id="blind" title="随机抽一张，边画边猜"><i data-icon="gift"></i>盲抽</button><button id="portrait" title="切换竖屏构图"><i data-icon="phone"></i><span>竖屏</span></button><button id="sound" aria-label="音效" aria-pressed="true"><i data-icon="sound"></i></button></nav></header>
+<nav><button id="blind" title="随机抽一张，边画边猜"><i data-icon="gift"></i>盲抽</button><button id="portrait" title="切换竖屏构图"><i data-icon="phone"></i><span>竖屏</span></button><button id="sound" aria-label="开启并试听音效" aria-pressed="false"><i data-icon="mute"></i>开声音</button></nav></header>
 <main>
 <section id="mat">
 <svg aria-hidden="true" class="measure" viewBox="0 0 1000 1000">
@@ -882,6 +888,203 @@ window.fuPaper={parts,svg};
 
 </script>
 <script>
+// Local instrument samples. A cue is one clip, including chords and arpeggios,
+// so the media-element path never cuts off part of its own melody.
+(() => {
+'use strict';
+const rate=24000, tau=2*Math.PI, scale=[392,440,523.25,587.33,659.25,784,880,1046.5];
+const samples=new Map(), urls=new Map();
+function synth(key){
+ if(samples.has(key))return samples.get(key);
+ const pcm=new Float32Array(Math.round(rate*({brush:.19,bleat:.75,win:1.1,magic:.87,test:.74,stamp:.62}[key]||.42)));
+ function bell(hz,start,vol,tail){
+  for(let j=Math.round(start*rate),i=0;j<pcm.length;j++,i++){
+   const t=i/rate,p=t*tau*hz;
+   const attack=Math.min(1,t/.007),decay=Math.exp(-t*5/tail);
+   pcm[j]+=vol*attack*decay*(Math.sin(p)+.32*Math.sin(p*2.003)*decay+.14*Math.sin(p*3.012)*decay);
+  }
+ }
+ if(key==='brush'){
+  let seed=3671,hi=0,lo=0;
+  for(let i=0;i<pcm.length;i++){
+   const t=i/rate;
+   seed=seed*16807%2147483647;
+   hi+=.64*(2*seed/2147483647-1-hi);lo+=.29*(hi-lo);
+   pcm[i]=.48*(hi-lo)*Math.sin(Math.PI*i/pcm.length)**.65*(.82+.18*Math.sin(72*t));
+  }
+ }else if(key==='bleat'){
+  let p=0;
+  for(let i=0;i<pcm.length;i++){
+   const t=i/rate,s=i/pcm.length;
+   p+=tau/rate*(326+116*Math.sin(Math.PI*s*1.25)+18*Math.sin(54*t));
+   const gain=.26*Math.min(1,t/.064,8*(1-s))*(.82+.18*Math.cos(t*57));
+   pcm[i]=gain*(Math.sin(p)+.57*Math.sin(2*p)+.55*Math.sin(3*p)+.19*Math.sin(5*p));
+  }
+ }else if(key==='win'||key==='magic'||key==='test'||key==='stamp'){
+  const intervals={win:[0,2,4,5,7],magic:[2,3,5,6],test:[2,4,5],stamp:[0,5]}[key];
+  intervals.forEach((n,i)=>bell(scale[n],i*.123,.34,.57));
+ }else{
+  bell(key==='tap'?587.33:key==='retry'?329.63:scale[+key],0,key==='tap'?.23:.39,key==='tap'?.19:.4);
+ }
+ for(let i=0;i<pcm.length;i++)pcm[i]*=Math.min(1,(pcm.length-i)/180);
+ samples.set(key,pcm);return pcm
+}
+function wav(key){
+ if(urls.has(key))return urls.get(key);
+ const data=synth(key), bytes=new Uint8Array(44+data.length*2), dv=new DataView(bytes.buffer);
+ const word=(i,n)=>dv.setUint16(i,n,true),long=(i,n)=>dv.setUint32(i,n,true);
+ const str=(i,s)=>{for(let j=0;j<s.length;j++)bytes[i+j]=s.charCodeAt(j)};
+ str(0,'RIFF');long(4,bytes.length-8);str(8,'WAVEfmt ');long(16,16);
+ word(20,1);word(22,1);long(24,rate);long(28,rate*2);word(32,2);word(34,16);
+ str(36,'data');long(40,bytes.length-44);
+ for(let i=0;i<data.length;i++)dv.setInt16(44+i*2,Math.round(Math.max(-1,Math.min(1,data[i]))*32767),true);
+ let binary='';
+ for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ const url='data:audio/wav;base64,'+btoa(binary);urls.set(key,url);return url
+}
+function create(button,render,notify){
+ const nav=window.navigator||{};
+ const apple=/iPhone|iPad|iPod/.test(nav.userAgent||'')||(nav.platform==='MacIntel'&&nav.maxTouchPoints>1);
+ let ctx=null,media=null,muted=false,state='',serial=0,pending=null,watch=0;
+ const sources=new Set(),buffers=new Map();
+ function label(s){
+  if(s===state)return;
+  state=s;
+  const on=s==='on';
+  const title={ready:'开启并试听音效',muted:'重新开启音效',on:'关闭音效',blocked:'重试播放音效'}[s];
+  button.title=title;button.setAttribute('aria-label',title);
+  button.setAttribute('aria-pressed',String(on));
+  render(on,{ready:'开声音',muted:'已静音',on:'音效开',blocked:'重试'}[s])
+ }
+ function visible(){return !muted&&!document.hidden}
+ function stop(){
+  serial++;pending=null;clearTimeout(watch);
+  if(media){media.onplaying=null;media.onerror=null;media.pause()}
+  for(const s of sources){try{s.stop()}catch{}}
+  sources.clear()
+ }
+ function context(){
+  if(!visible())return null;
+  try{
+   if(!ctx||ctx.state==='closed'){
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return null;
+    ctx=new AudioCtx();buffers.clear()
+   }
+   return ctx
+  }catch{return null}
+ }
+ function unlock(){
+  if(!visible())return;
+  const ac=(!apple||ctx)&&context();
+  if(ac&&(ac.state==='suspended'||ac.state==='interrupted')){
+   try{ac.resume()?.catch(()=>{})}catch{}
+  }
+ }
+ function success(id){
+  if(id!==serial||!visible())return;
+  clearTimeout(watch);pending=null;label('on')
+ }
+ function blocked(id){
+  if(id!==serial||!pending||!visible())return;
+  const wasBlocked=state==='blocked';
+  pending=null;clearTimeout(watch);label('blocked');
+  if(!wasBlocked)notify('声音未启动，请轻点「重试」')
+ }
+ function web(key,id,canFallBack=false){
+  const ac=context();
+  if(!ac)return false;
+  try{
+   if(ac.state!=='running'){
+    const fallback=()=>{
+     if(pending&&serial===id&&visible()){
+      if(canFallBack)html(key,id);else blocked(id)
+     }
+    };
+    // Wait for an interrupted context to actually resume before starting a
+    // source. Only the most recent cue can survive an asynchronous resume.
+    Promise.resolve(ac.resume()).then(()=>{
+     if(!pending||serial!==id||!visible())return;
+     if(ac.state!=='running'||!web(key,id))fallback()
+    },fallback);
+    return true
+   }
+   if(!buffers.has(key)){
+    const data=synth(key),buf=ac.createBuffer(1,data.length,rate);
+    buf.getChannelData(0).set(data);buffers.set(key,buf)
+   }
+   const src=ac.createBufferSource();src.buffer=buffers.get(key);
+   src.connect(ac.destination);src.onended=()=>sources.delete(src);
+   sources.add(src);src.start();
+   success(id);
+   return true
+  }catch{return false}
+ }
+ function html(key,id){
+  try{
+   if(!media){
+    media=new Audio();
+    media.preload='auto';media.setAttribute?.('playsinline','')
+   }
+   let failed=false;
+   const fail=()=>{
+    if(failed||!pending||serial!==id||!visible())return;
+    failed=true;
+    media.onerror=null;media.onplaying=null;
+    if(!web(key,id))blocked(id)
+   };
+   media.onplaying=()=>success(id);
+   media.src=wav(key);
+   media.onerror=fail;
+   // Keep play() in the tap handler. Waiting for a download or a timer loses
+   // user activation. Reuse the same media element throughout the game.
+   const playing=media.play();
+   playing?.then(()=>success(id),fail)
+  }catch{if(!web(key,id))blocked(id)}
+ }
+ function play(key){
+  if(!visible())return;
+  const id=++serial;
+  clearTimeout(watch);pending=key;
+  watch=setTimeout(()=>blocked(id),1400);
+  if(!apple&&web(key,id,true))return;
+  html(key,id)
+ }
+ function brush(){
+  // The first touch may not have permission until finger-up. Only start
+  // the paper sound after activation, so the first chime is always primary.
+  if(!visible()||state!=='on'||pending)return;
+  if(apple&&media&&!media.paused&&!media.ended)return;
+  play('brush')
+ }
+ function release(){
+  if(!visible())return;
+  unlock();
+  if(pending&&media?.paused)play(pending)
+ }
+ function sleep(){
+  stop();
+  if(ctx&&ctx.state==='running')ctx.suspend()?.catch(()=>{});
+  if(!muted)label('ready')
+ }
+ document.addEventListener('touchend',release,{capture:true,passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)sleep()});
+ window.addEventListener?.('pagehide',sleep);
+ button.onclick=()=>{
+  if(state==='on'){
+   muted=true;sleep();label('muted');notify('音效已关闭');return
+  }
+  muted=false;stop();label('ready');
+  notify('试听三声铃音，请调高媒体音量');play('test')
+ };
+ label('ready');
+ return {unlock,play,stop,brush,ding:i=>play(String(i%scale.length))}
+}
+window.FuSound={create};
+})();
+
+</script>
+<script>
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
@@ -905,7 +1108,7 @@ const palette=['#251719','#ffc932','#fff6ce','#13a48b','#ff9c8d','#cf271e'];
 const paintNames=['墨黑','暖金','米白','松绿','桃粉','朱红'];
 let index=0,card=books[0],diamond=true,mode='home',blind=false,zoom=false,ghost=true;
 let parts,steps=[],num=0,ratings=[],strokes=[],pen=0,width=12,base=true,score='',pointer=null,trail=[],guide=[],failures=0;
-let clock=0,playing=false,noticeTime,audio=null,sound=true,currentRun=0;
+let clock=0,playing=false,noticeTime,currentRun=0;
 let historyLines=[],signature='',wetFrame=0;
 let finished=new Set();
 try{finished=new Set(JSON.parse(localStorage.getItem('fu-art-v3')||'[]'))}catch{}
@@ -916,23 +1119,10 @@ function notify(s){
  clearTimeout(noticeTime);$('notice').textContent=s;$('notice').classList.add('visible');
  noticeTime=setTimeout(()=>$('notice').classList.remove('visible'),1650)
 }
-function enableAudio(){
- if(!sound)return;
- try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}
-}
-function note(i,offset=0){
- if(!sound||!audio)return;
- const t=audio.currentTime+offset,f=[392,440,523,587,659,784,880,1047][i%8];
- for(let k=1;k<=2;k++){
- const osc=audio.createOscillator(),g=audio.createGain();osc.frequency.value=k*f;
- g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(k===1?.071:.019,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.42/k);
- osc.connect(g).connect(audio.destination);osc.start(t);osc.stop(t+.5)
- }
-}
-$('sound').onclick=()=>{
- sound=!sound;$('sound').setAttribute('aria-pressed',sound);$('sound').innerHTML=icon(sound?'sound':'mute');
- if(sound){enableAudio();note(4)}else if(audio)audio.suspend().catch(()=>{})
-};
+const sounds=window.FuSound.create($('sound'),(on,text)=>{
+ $('sound').innerHTML=icon(on?'sound':'mute')+text
+},notify);
+const {ding:note,unlock:enableAudio}=sounds;
 $('portrait').onclick=()=>{
  const on=$('studio').classList.toggle('narrow');
  $('portrait').querySelector('span').textContent=on?'退出':'竖屏';
@@ -946,7 +1136,7 @@ function celebrate(){
   star.style.cssText='--x:'+Math.cos(a)*dist+'vmin;--y:'+Math.sin(a)*dist+'vmin;animation-delay:'+Math.random()*.22+'s;color:'+(i%2?'#ffdd54':'#fffacd');
   star.onanimationend=()=>star.remove();fx.append(star)
  }
- [0,2,4,5,7].forEach((n,i)=>note(n,.095*i))
+ sounds.play('win')
 }
 const asURI=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 books.forEach((b,i)=>{
@@ -986,7 +1176,7 @@ function begin(kind,secret=false){
  if(kind==='demo')showNext();else panel()
 }
 $('start').onclick=()=>begin('guide');$('demo').onclick=()=>begin('demo');$('free').onclick=()=>begin('free');
-$('diamond').onclick=()=>{diamond=true;home()};$('square').onclick=()=>{diamond=false;home()};
+$('diamond').onclick=()=>{sounds.play('tap');diamond=true;home()};$('square').onclick=()=>{sounds.play('tap');diamond=false;home()};
 $('blind').onclick=()=>{
  const candidates=books.map((b,i)=>i).filter(i=>i!==index&&!finished.has(books[i].id));
  const next=candidates.length?candidates[Math.floor(Math.random()*candidates.length)]:(index+1+Math.floor(Math.random()*(books.length-1)))%books.length;
@@ -1042,7 +1232,7 @@ function editSeal(){
  set('closeSeal',()=>{render();panel()});
  set('setSeal',()=>{
   signature=sealText(input.value);render();panel();
-  if(signature){$('seal').setAttribute('class','stamp');note(1);note(5,.1)}
+  if(signature){$('seal').setAttribute('class','stamp');sounds.play('stamp')}
  });
  input.onkeydown=e=>{
   if(e.isComposing)return;
@@ -1114,17 +1304,17 @@ function panel(){
  action.innerHTML=(isFree()?'<div class="swatches">'+palette.map((c,i)=>'<button title="'+paintNames[i]+'" aria-label="'+paintNames[i]+'" aria-pressed="'+(i===pen)+'" style="--paint:'+c+'"></button>').join('')+'</div>':'')+'<div class="buttons">'+b+'</div><div class="row minor">'+a+'</div>';
  if($('back')){
   $('back').disabled=!(isFree()?strokes.length:num);
-  set('back',()=>{if(isFree())strokes.pop();else{num--;ratings.pop();historyLines.pop();failures=0}render();panel()})
+  set('back',()=>{sounds.play('tap');if(isFree())strokes.pop();else{num--;ratings.pop();historyLines.pop();failures=0}render();panel()})
  }
  if($('ghost'))set('ghost',()=>{ghost=!ghost;render();panel()});
  if(mode==='guide'){
-  set('assist',()=>{if(!playing){enableAudio();showNext()}});
+  set('assist',()=>{if(!playing){sounds.play('tap');showNext()}});
   if(num&&ratings.at(-1))$('combo').textContent='上一笔 '+ratings.at(-1)+' 分 · 黄点起笔';
  }else if(mode==='demo'){
   set('pause',()=>{if(playing){stop();render();panel()}else showNext()});
   set('restart',()=>begin('demo'));set('take',()=>{stop();mode='guide';render();panel()})
  }else if(isFree()){
-  [...action.querySelectorAll('.swatches button')].forEach((el,i)=>el.onclick=()=>{pen=i;panel()});
+  [...action.querySelectorAll('.swatches button')].forEach((el,i)=>el.onclick=()=>{note(i);pen=i;panel()});
   set('width',()=>{width=({5:12,12:24,24:38,38:5})[width];panel()});
   set('reset',()=>{if(!strokes.length||confirm('清空这次手绘的线条吗？')){strokes=[];render();panel()}});
   set('finish',()=>{if(!strokes.length&&!base)return notify('先画一笔吧');finish(base?score:'手绘完成')})
@@ -1196,7 +1386,7 @@ mat.onpointerdown=e=>{
  if(pointer!==null||playing||e.button!==0||!['free','guide'].includes(mode))return;
  const p=paperPoint(e);
  if(!onPaper(p)){notify('在红纸上落笔哦');return}
- e.preventDefault();enableAudio();mat.setPointerCapture(e.pointerId);
+ e.preventDefault();enableAudio();sounds.brush();mat.setPointerCapture(e.pointerId);
  pointer=e.pointerId;trail=[p];
  $('notice').classList.remove('visible');
  if($('pilot'))$('pilot').style.visibility='hidden';
@@ -1212,15 +1402,15 @@ function up(e){
  if(e.pointerId!==pointer)return;
  cancelAnimationFrame(wetFrame);wetFrame=0;pointer=null;
  if(e.type!=='pointerup'){trail=[];render();return}
- append(e);
+ enableAudio();append(e);
  if(isFree()){
-  strokes.push(userRow());trail=[];
+  note(strokes.length%8);strokes.push(userRow());trail=[];
   $('wet').insertAdjacentHTML('beforebegin',line(strokes.at(-1)));$('wet').replaceChildren();
   $('back').disabled=false;return
  }
  const trace=trail.map(local),result=grade(trace);trail=[];
  if(!result.score){
-  failures++;notify(result.hint);note(0);render();
+  failures++;notify(result.hint);sounds.play('retry');render();
   $('teacher').innerHTML=sheepArt('tutor','surprised');
   if($('combo'))$('combo').textContent='再试一次 · '+steps[num].name;
   return
@@ -1237,7 +1427,6 @@ function accept(points,trace){
  const wasDemo=mode==='demo';
  playing=false;failures=0;
  ratings[num]=points;historyLines[num]=trace;num++;
- note((num+1)%8);
  if(num===steps.length){
   const own=ratings.filter(v=>v>0);
   const mean=own.length?Math.round(own.reduce((s,n)=>s+n,0)/own.length):0;
@@ -1248,7 +1437,7 @@ function accept(points,trace){
   finish(own.length?(blind?'盲抽成功 · ':'')+mean+' 分 · 亲手画了 '+own.length+' 笔':'示范完成');
   return
  }
- render(true);
+ note((num+1)%8);render(true);
  if(wasDemo){showNext();return}
  panel();
  if(points>=94)notify(['这一笔稳！','羊气十足！','神来一笔！'][num%3])
@@ -1278,7 +1467,7 @@ function showNext(){
  tick(performance.now())
 }
 function replay(){
- stop();enableAudio();
+ stop();sounds.play('tap');
  const run=currentRun,records=[];
  if(base)steps.forEach((step,i)=>records.push({
    shape:step.art,pts:(historyLines[i]||[]).map(world),d:step.d,col:'#ffdc49',size:11
