@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143e38"><title>画个福 · 羊年手绘工坊</title>
+<style>:root{--ink:#38201c;--red:#bc2e1b;--ivory:#ffefce;--serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;font:16px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;background:#102824;display:flex;justify-content:center}button,input{font:inherit}
+button{appearance:none;border:none;background:transparent;color:inherit;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4em;font-weight:650;white-space:nowrap;touch-action:manipulation;transition:transform .16s,background .2s;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #eea622;outline-offset:3px}
+button:disabled{opacity:.38;cursor:default}
+@media(hover:hover){button:enabled:hover{transform:translateY(-2px);filter:brightness(1.045)}}
+button:active:enabled{transform:translateY(2px)}
+i{display:inline-flex;align-items:center;justify-content:center}i svg{width:1.24em;height:1.24em;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+[hidden]{display:none!important}
+#studio{width:100%;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;container:desk / inline-size;user-select:none;-webkit-user-select:none;background:radial-gradient(ellipse at 48% 38%,#25584d,#143f37 78%,#11372f);overflow:hidden}
+#studio:before,#mat:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(90deg,#b8e1c413 1px,transparent 1px),linear-gradient(#b8e1c413 1px,transparent 1px);background-size:36px 36px}
+#studio:before{opacity:.85;z-index:-1}
+#studio.narrow{width:min(100%,56.25dvh)}
+header,main,footer{width:min(92%,1200px);margin:auto;position:relative}
+header,nav,.row,.brand,footer,.buttons,.swatches{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+header{color:var(--ivory);padding:18px 0;flex:none;margin-top:0}
+.brand{font:900 clamp(28px,3cqw,40px)/1 var(--serif);letter-spacing:.045em;gap:10px;transform:rotate(-2deg);text-shadow:0 3px #122922}
+.brand b{font:bold 12px/1.05 var(--serif);color:#fff7c8;background:#ca361f;box-shadow:inset 0 0 0 1px #ffd894,0 0 0 2px #c72a18;padding:3px 2px;writing-mode:vertical-rl;text-shadow:none}
+#mascot{width:1.68em;transform:rotate(-7deg)}#mascot svg,#teacher svg{display:block;width:100%;height:auto}
+nav{gap:10px}nav button{border-radius:36px;border:1px solid #ffeac24f;background:#08302750;height:40px;padding:0 15px;font-size:14px}
+#blind{color:#ffdc75}#sound{width:40px;padding:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) min(38cqw,456px);align-items:center;gap:min(4.3cqw,68px);flex:1}
+#mat{position:relative;width:min(100%,79dvh);aspect-ratio:1;justify-self:center;border:1px solid #c7edd143;border-radius:9px;isolation:isolate;background:linear-gradient(125deg,#28584b,#1b483e);box-shadow:0 15px 35px #071e1d55,0 3px 0 #17382e}
+#mat:before{background-size:5% 5%;background-image:linear-gradient(90deg,#d6f3cd2d 1px,transparent 1px),linear-gradient(#d6f3cd2d 1px,transparent 1px)}
+.measure{position:absolute;inset:0;width:100%;opacity:.43;pointer-events:none}
+#easel{position:absolute;inset:2.6%;filter:drop-shadow(2px 9px 5px #041b1775);touch-action:none}
+#art{width:100%;height:100%;display:block;overflow:visible}
+#art *{pointer-events:none}
+#easel.ready{touch-action:auto;cursor:pointer}#easel.active{cursor:crosshair}#easel.loupe{inset:0;overflow:hidden;filter:none;border-radius:7px}
+#stationery{position:absolute;bottom:7%;right:5%;height:32%;width:21%;transform:rotate(31deg);pointer-events:none;filter:drop-shadow(5px 5px 3px #08191388)}
+.pencil{position:absolute;right:32%;top:0;width:16%;height:103%;border-radius:30% 30% 5% 5%;background:linear-gradient(90deg,#161a1a,#40433d 24%,#282826 59%,#0f130f 97%)}
+.pencil:before{content:"";background:linear-gradient(90deg,#ac7122,#ffda75,#b97c32);position:absolute;top:14%;width:100%;height:4%;box-shadow:0 4px 0 #23231f,0 6px 0 #d6a444}
+.pencil:after{content:"";position:absolute;inset:101% 0 -18%;background:linear-gradient(#d7ba80 12%,#fad89f 52%,#222 53%);clip-path:polygon(0 0,100% 0,52% 100%)}
+.yellow{background:linear-gradient(90deg,#af6922,#ffdf6e,#eda33e 60%,#ae5c0b);right:53%;top:8%;height:84%}
+#notice{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);pointer-events:none;background:#2c1613eb;padding:9px 20px;color:#fff6d5;border-radius:30px;font-weight:600;text-align:center;width:max-content;max-width:96%;font-size:14px;opacity:0;transition:opacity .18s}
+#notice.visible{opacity:1}#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#fx b{position:absolute;font-size:23px;top:50%;left:50%;color:#ffdc5d;animation:fly 1.18s ease-out both}
+@keyframes fly{from{transform:translate(0,0) scale(.3)}65%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(180deg);opacity:0}}
+aside{position:relative;background:radial-gradient(ellipse at 35% 20%,#fff9e8,#ffefd2);border-radius:8px 8px 25px 8px;box-shadow:0 4px #d7bf91,0 9px 0 -3px #fff2d4,0 24px 42px #071d1940;padding:clamp(20px,2.5cqw,34px)}
+aside:before{content:"";position:absolute;left:35%;width:30%;height:32px;top:-16px;transform:rotate(-4deg);background:repeating-linear-gradient(45deg,#eabd66cc 0 9px,#f5d98fde 9px 17px);clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,98% 60%,100% 80%,98% 100%,0 100%,2% 80%,0 60%,2% 40%,0 20%)}
+.eyebrow,#mode,small{font-size:14px;color:#ab3b23;font-weight:bold;letter-spacing:.06em}
+em{font:italic bold 15px Georgia;margin-left:4px}
+.switch{display:flex;border-radius:32px;padding:3px;background:#f1dcaf}
+.switch button{padding:4px 11px;font-size:13px;border-radius:24px}
+.switch [aria-pressed=true]{background:#fff9e6;box-shadow:0 1px 3px #67321538;color:var(--red)}
+h1,h2{font:900 clamp(32px,3.2cqw,44px)/1.24 var(--serif);margin:12px 0 5px}
+p{margin:0;color:#78503b;font-size:clamp(14px,1.25cqw,16px);line-height:1.6}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:22px 0}
+#choices button{position:relative;display:grid;justify-items:center;padding:6px 3px;border:2px solid transparent;border-radius:13px;background:#eddbb77a;font-size:13px;gap:4px}
+#choices button[aria-pressed=true]{border-color:#c6331c;color:#ac2c16;background:#ffdfad}
+#choices img{width:min(7cqw,11dvh,96px);aspect-ratio:1;display:block;pointer-events:none}
+#choices .won:after{content:"✓";position:absolute;top:4px;right:4px;border-radius:100%;color:#fff;background:#2d7960;width:18px;font-size:12px}
+.buttons{gap:12px;margin:15px 0 0}
+.buttons button,.key{flex:1;min-height:48px;border-radius:14px;border:1px solid #cdaf7a;background:#fff9e4;box-shadow:0 3px 0 #dfc79a;font-size:16px}
+.buttons .red,.red{background:#cf321d;color:#fff7d8;box-shadow:0 4px #932411;border-color:#ac2c18;flex:1.45}
+.minor{margin-top:20px;font-size:13px;color:#986c50}
+.minor button,.plain{font-size:14px;color:#73422a;min-height:32px}
+footer{margin-bottom:0;justify-content:center;gap:12px;color:#f8e4b8b8;letter-spacing:.3em;font:12px var(--serif);padding:18px 0}
+footer b{color:#f6cd75}
+#work{min-height:330px;display:flex;flex-direction:column;justify-content:center}
+#progress{display:flex;gap:4px;margin:19px 0 28px}
+#progress span{background:#e7d0aa;height:7px;border-radius:5px;flex:1}
+#progress span.past{background:#ca3920}#progress span.current{background:#f5a319}
+#teacher{width:24%;max-width:96px;margin-right:5%;transform:rotate(-5deg)}
+.copy{flex:1}
+h2{font-size:clamp(22px,2.2cqw,32px);margin:4px 0}
+#example{width:22%}#example svg{display:block;width:100%}
+#tip{font-size:17px;margin:14px 0;min-height:3em;color:#502d20}
+#action{border-top:1px dashed #ceae7a;padding-top:6px}
+.swatches{gap:10px;justify-content:center;margin:12px 0}.swatches button{width:32px;height:32px;border-radius:50%;background:var(--paint);border:1px solid #a97752}.swatches [aria-pressed=true]{outline:2px solid #642815;outline-offset:3px}
+#action .minor{margin:12px 0 0}#action button{font-size:14px}
+#action .red{font-size:16px}
+.sign{display:grid;gap:6px;margin:6px 0 12px}
+.sign label{font-size:14px;font-weight:bold;color:#8c4123}
+.sign input{user-select:text;-webkit-user-select:text;background:#fff9e9;color:var(--ink);border:1px solid #ca9957;border-radius:10px;padding:9px 12px;width:100%;font-size:16px;outline-color:#b62e1d}
+#art .stamp{animation:stamp .43s ease-out both;transform-origin:center;transform-box:fill-box}
+@keyframes stamp{0%{opacity:.1;transform:scale(2.6) rotate(-11deg)}55%{opacity:1;transform:scale(.92)}85%{transform:scale(1.12)}100%{transform:scale(1)}}
+#art .pop{transform-origin:center;transform-box:fill-box;animation:pop .36s ease-out both}
+@keyframes pop{0%{opacity:.2;transform:scale(.75)}68%{transform:scale(1.04)}100%{transform:scale(1)}}
+#art .pulse{animation:pulse 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.3);opacity:.6}}
+#art .dash{animation:dash 1.8s linear infinite}@keyframes dash{to{stroke-dashoffset:-54}}
+@container desk (max-width:860px){
+ header{padding:9px 0;width:92%}nav{gap:6px}nav button{height:34px;padding:0 10px;font-size:13px}
+ #sound{width:34px}.brand{font-size:26px;gap:6px}#portrait span{display:none}
+ main{display:flex;flex-direction:column;width:100%;gap:13px;justify-content:center}
+ #mat{width:min(94cqw,52dvh,550px)}aside{width:min(94cqw,550px);padding:15px 18px;margin-bottom:16px}
+ aside:before{height:17px;top:-9px}
+ h1{font-size:26px;line-height:1.1;margin:6px 0}
+ #desc{font-size:13px}.eyebrow{font-size:12px}
+ #choices{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:12px 0}
+ #choices button{font-size:clamp(9px,2.52cqw,13px);padding:5px 0;border-radius:8px}
+ #choices img{width:11.2cqw;max-width:64px}
+ .buttons{margin:10px 0 0;gap:8px}.buttons button{min-height:41px;font-size:15px}
+ .minor,#action .minor{margin-top:10px}.minor button,.minor{font-size:12px}
+ footer{display:none}#work{min-height:0}
+ #teacher{width:16%;max-width:68px}#example{width:15%}
+ #progress{margin:8px 0 12px}#tip{margin:8px 0 11px;font-size:15px;min-height:1.6em}
+ .switch button{padding:3px 9px;font-size:12px}
+ #studio #work .minor button{font-size:13px}
+}
+@media(max-width:600px){#portrait{display:none}}
+@media(max-height:795px){
+ @container desk (max-width:860px){
+  header{padding:6px 0}
+  #mat{width:min(94cqw,calc(100dvh - 365px),514px);min-width:min(94cqw,48dvh)}
+  aside{padding:12px 14px;margin-bottom:12px}
+  #choices{margin:9px 0}#choices button{gap:2px;padding:3px 0}
+  #choices img{width:min(11cqw,6dvh)}
+  .buttons,.minor{margin-top:8px}
+  #desc{font-size:12px}#tip{font-size:14px}
+ }
+ @container desk (min-width:861px){
+  header{padding:10px 0}footer{padding:12px 0}
+  #choices{margin:15px 0}aside{padding:22px 25px}
+  .minor{margin-top:14px}
+ }
+}
+@media(max-height:560px) and (orientation:landscape){
+ @container desk (min-width:620px){
+  header{padding:4px 0}.brand{font-size:21px}footer{display:none}
+  main{width:96%;display:grid;grid-template-columns:minmax(0,1fr) min(46cqw,396px);gap:12px}
+  #mat{width:min(100%,84dvh);min-width:0}
+  aside{width:100%;padding:10px 14px}
+  #choices{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:8px 0}
+  #choices button{font-size:min(1.42cqw,12px);padding:3px 0;gap:2px}
+  #choices img{width:min(5cqw,53px)}
+  #work{min-height:0}#teacher,#example{width:15%}
+  h1,h2{font-size:22px;margin:4px 0}
+  #progress,#tip,.minor,.buttons,#action .minor{margin:5px 0}
+  #tip{min-height:0;font-size:13px}
+  #desc{font-size:12px}.buttons button{min-height:35px}
+ }
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style></head>
+<body><div id="studio">
+<header><div class="brand"><div id="mascot"></div>画个福<b>丁未</b></div>
+<nav><button id="blind" title="随机抽一张，边画边猜"><i data-icon="gift"></i>盲抽</button><button id="portrait" title="切换竖屏构图"><i data-icon="phone"></i><span>竖屏</span></button><button id="sound" aria-label="音效" aria-pressed="true"><i data-icon="sound"></i></button></nav></header>
+<main>
+<section id="mat">
+<svg aria-hidden="true" class="measure" viewBox="0 0 1000 1000">
+<defs><pattern id="ruler" width="50" height="28" patternUnits="userSpaceOnUse"><path d="M0 0V22M10 0V8M20 0V8M30 0V8M40 0V8" stroke="#fff8c1" fill="none" stroke-width="1.8"/></pattern></defs>
+<g id="side"><path fill="url(#ruler)" d="M10 0H990V24H10Z"/><g font-family="monospace" fill="#ffe7ae" font-size="15"><text x="50" y="40">01</text><text x="150" y="40">03</text><text x="250" y="40">05</text><text x="350" y="40">07</text><text x="650" y="40">13</text><text x="750" y="40">15</text><text x="850" y="40">17</text><text x="950" y="40">19</text></g></g>
+<use href="#side" transform="rotate(-90 500 500)"/>
+<g fill="none" stroke="#ffe8b5" stroke-width="1.3"><circle cx="861" cy="159" r="96"/><circle cx="861" cy="159" r="67"/><circle cx="861" cy="159" r="39"/><path d="M736 159H986M861 34V284M805 103L917 215M805 215L917 103M23 536L464 977M145 973L30 858"/></g>
+</svg>
+<div id="stationery" aria-hidden="true"><div class="pencil"></div><div class="pencil yellow"></div></div>
+<div id="easel"><svg id="art" viewBox="0 0 1000 1000" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div id="notice" role="status"></div><div id="fx"></div>
+</section>
+<aside>
+<div id="home">
+<div class="row"><div class="eyebrow">羊年手绘 <em id="seq"></em></div>
+<div class="switch"><button id="diamond">◇ 对角</button><button id="square">□ 方纸</button></div></div>
+<h1 id="name"></h1><p id="desc"></p>
+<div id="choices"></div>
+<div class="buttons"><button id="demo"><i data-icon="play"></i>看示范</button><button id="start" class="red"><i data-icon="pen"></i>跟着画</button></div>
+<div class="row minor"><button id="free">自己画</button><span id="collection"></span><button id="saveSample">存范画<i data-icon="save"></i></button></div>
+</div>
+<div id="work" hidden>
+<div class="row"><button class="plain" id="exit">‹ 换一张</button><b id="mode"></b><button id="zoom" class="plain">放大</button></div>
+<div id="progress"></div>
+<div id="coach">
+<div class="row"><div id="teacher"></div><div class="copy"><small id="step"></small><h2 id="stepname"></h2></div><div id="example"></div></div>
+<p id="tip" aria-live="polite"></p>
+</div>
+<div id="action"></div>
+</div>
+</aside>
+</main>
+<footer><span>二〇二七</span><b>✦</b><span>新岁有福</span></footer>
+</div>
+<script>window.cards=[];</script>
+<script>
+(()=>{
+ const black='#211616', yellow='#ffc933', white='#fff1ca', coral='#ff8260', deep='#b7231a';
+ const P=(d,f='none',w=8,c=black)=>'<path d="'+d+'" fill="'+f+'" stroke="'+(w?c:'none')+'" stroke-width="'+w+'"/>';
+ const E=(x,y,r,v=r,f=black,w=0,c=black)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+v+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+ const G=(t,s)=>'<g transform="'+t+'">'+s+'</g>';
+ const at=(x,y,s,a=0,r=1)=>G('translate('+x+' '+y+') rotate('+a+') scale('+r+')',s);
+ const two=(x,s)=>s+G('translate('+2*x+' 0) scale(-1 1)',s);
+ const diamond=(x,y,r=1)=>at(x,y,P('M0 -20 Q4 -5 15 0 Q4 5 0 20 Q-4 5 -15 0 Q-4 -5 0 -20Z',yellow,5),0,r);
+ const ingot=P('M-45 -5Q-38 -15 -24 -9Q-4 8 26 -11Q51 -20 47 4Q39 30 1 30Q-36 30 -45 7Z',yellow,6)+P('M-21 -4C-18 -34 16 -35 19 -4Q0 13 -21 -4Z',yellow,5)+P('M-9 -16L-3 -18M-28 12Q-18 20 -5 20','none',4,white);
+ const eye=(x,y,r=10)=>E(x,y,r,r*1.16)+E(x+2,y-3,r*.28,r*.3,white);
+ const coin=E(0,0,23,23,yellow,6)+P('M-7 -7H7V7H-7Z',deep,4)+P('M-15 -7Q-11 -15 -5 -15','none',3,white);
+ const spark=(x,y,r=1)=>at(x,y,Array.from({length:11},(_,i)=>G('rotate('+(i*33+6)+')',P('M0 -15Q-5 -29 -2 -'+[49,35,42][i%3],'none',4.5,yellow))).join('')+diamond(0,0,.56),0,r);
+ const sheephorn= P('M318 165 Q281 114 220 129Q249 162 276 188Z',yellow,8)+P('M247 133L244 149M269 140L262 162M290 151L277 173','none',5);
+ const smallHeart=P('M0 13C-32 -4 -9 -24 0 -9C8 -23 32 -4 0 13Z',yellow,4);
+ const s=(name,tip,d,art,col)=>({name,tip,d,art,col});
+ const ink=(d,w=27)=>P(d,'none',w)+P(d,'none',w*.18,'#402521');
+ function add(id,name,desc,bless,steps){window.cards.push({id,name,desc,bless,steps})}
+ // Year digits share a top rail and baseline. The open counters show the red of the paper.
+ const numbers=[
+  'M266 382H336V459H287V493H337V518H266V438H315V405H266Z',
+  'M340 382H416V518H340ZM366 404V494H391V404Z',
+  'M419 382H493V459H441V493H493V518H419V437H470V405H419Z',
+  'M496 382H565V411L531 518H504L541 407H496Z'];
+ const year=numbers.map((d,i)=>'<path fill-rule="evenodd" d="'+d+'" stroke="'+black+'" stroke-width="6.6" fill="'+(i===3?yellow:'#f8432a')+'"/>');
+ const body='M281 367 C246 358 230 330 253 306 C223 290 224 247 258 233 C233 200 259 161 296 165 C300 127 353 104 389 134 C400 97 462 105 475 143 Q522 122 540 170 C578 169 593 207 564 234 Q592 282 568 303 Q591 347 550 369';
+ const fringe='M310 367Q284 338 306 308Q282 280 305 254Q333 253 353 212Q379 230 406 197C435 164 449 220 417 224Q397 224 425 202M445 203Q462 242 495 228Q494 252 527 257Q549 275 525 304Q551 339 526 360';
+ const first=[
+  s('小元宝','第一笔画个元宝，藏在「示」的上面。','M76 126Q110 171 159 129',at(115,125,ingot,-9,.99),yellow),
+  s('长横','往右拉一条微微上扬的长横。','M34 233Q116 228 204 222',ink('M34 233Q116 228 204 222',26)),
+  s('垂竖','从横的中间下笔，收笔要稳。','M119 232Q123 365 126 525',ink('M119 232Q123 365 126 525',29)),
+  s('左撇','左边向外撇，给小羊留点位置。','M67 287Q70 412 28 458',P('M51 287Q63 275 79 284Q77 415 26 468Q38 404 51 287Z',black,4)),
+  s('右点','把这一点写得长一点。','M173 286L208 431',ink('M173 286Q187 369 208 431',23)+diamond(61,509,.66)),
+  s('画双角','沿着左边的弯角画，右边会对称长出。','M311 162Q261 124 224 131L279 181',two(406,sheephorn)+two(406,P('M268 216Q234 224 226 187Q242 195 261 179L281 186Z','#fa936b',7)+P('M231 199L256 204','none',4)),yellow),
+  s('卷羊毛','沿着大波浪给小羊烫个卷。',body,P(body,'#ed3d2d',9)+P('M393 133q-12 -19 -9 -35m12 31q0 -26 17 -41','none',7)),
+  s('刘海','在额头绕一圈，留一撮小卷毛。','M305 255Q344 239 356 212Q381 234 409 197C440 168 449 220 417 224',P(fringe,'none',8)),
+  s('眨个眼','轻轻往右一勾，看看它的表情。','M356 288Q366 269 382 284',P('M352 288Q364 269 381 284','none',8)+eye(460,281,11)+P('M401 301Q411 296 418 302L410 310Z',black,4)+P('M410 309V322M399 318Q407 329 413 320Q417 327 424 317','none',4.5)+two(410,E(342,311,17,9,yellow)+P('M337 308L333 314M348 308L344 314','none',3,deep))),
+  s('小蹄子','画一个拱，小羊就能扒住年牌了。','M299 383Q327 320 360 383',two(411,P('M299 383Q327 320 360 383Z','#f66b47',8)+P('M324 370l6 11','none',5))),
+  s('第一个二','数字共用边框，先写第一个 2。','M271 394H326V449H276V505H328',year[0]),
+  s('零','零的肚子留一条窄缝。','M349 395H402V504H349V395',year[1]),
+  s('第二个二','写一个一样高的 2。','M425 394H481V449H431V505H483',year[2]),
+  s('金色七','横过来，斜下去。新年到了！','M501 393H554L517 509',year[3]+P('M266 382H565M266 518H565','none',7)+spark(203,74,.76)+diamond(332,64,.72)+at(513,66,coin,22,.83)+diamond(567,104,.6),yellow)
+ ];
+ add('peek','探头迎新','把「田」写成 2027，给它留一扇窗。','愿你探个头，就遇见好事。',first,.94);
+ // A bowl, two chopsticks and a lamb slurping the noodles.
+ const chop='M30 221L284 137L526 101';
+ const rim='M235 363Q397 389 562 363Q556 477 471 509Q407 528 323 510Q249 480 235 363Z';
+ const mane='M296 335Q255 330 264 294Q224 282 248 235Q225 208 266 191Q255 149 299 149Q305 116 345 130Q377 97 413 128Q462 112 469 149Q520 141 524 185Q571 198 549 234Q576 264 538 289Q543 319 495 334';
+ const soup=[
+ s('煎个蛋','顺着轮廓，先煎一颗太阳蛋。','M61 126Q54 65 137 81Q180 101 154 146Q90 182 61 126',P('M61 126Q43 100 75 89Q93 56 123 78Q151 65 159 98C197 126 152 151 134 147Q91 173 78 143Q55 148 61 126Z',white,8)+E(111,114,24,22,yellow,5)+E(103,108,6,4,white),white),
+ s('竹筷','两根筷子从左边一直伸到羊头上。','M29 242Q269 190 547 73',P('M28 226L547 66','none',17)+P('M30 249L545 83','none',14)+P('M31 225L110 202M32 248L110 223','none',6,yellow)+P('M54 210L65 249M68 205L79 244','none',4,white)),
+ s('挂面','中间一竖拉成长长的面条。','M117 224C90 320 145 408 113 521',P('M117 224C90 320 145 408 113 521','none',29)+P('M117 224C90 320 145 408 113 521','none',14,yellow),yellow),
+ s('左弯','让一根面条在左边打个弯。','M64 278C76 334 24 388 48 435',P('M64 278C76 334 24 388 48 435','none',23)+P('M64 278C76 334 24 388 48 435','none',10,yellow),yellow),
+ s('右弯','再添一根，示字旁就齐了。','M168 254C152 335 215 373 182 450',P('M168 254C152 335 215 373 182 450','none',23)+P('M168 254C152 335 215 373 182 450','none',10,yellow)+at(118,513,P('M-13 -17L17 -14L12 30Q0 44 -13 32Z','#47957d',5)+P('M-10 -6L14 -3','none',3,white),-12),yellow),
+ s('小羊角','画出盘角，另一只交给我。','M307 177C232 39 168 193 235 198Q260 198 243 173',two(392,P('M303 188C293 97 207 100 208 169C208 206 249 217 271 189L265 164Z',yellow,7)+P('M253 167Q231 152 229 177Q233 195 253 184M234 124L242 141M260 127L258 143','none',5)),yellow),
+ s('云朵卷','头顶的弧线要像冒出来的热气。',mane,P(mane,white,8)+P('M338 166Q317 147 334 138M426 173Q459 189 470 159','none',5),white),
+ s('馋猫脸','画一个大大的 U，嘴巴要嘟起来。','M292 211C257 363 520 364 496 205',P('M290 211Q328 223 352 185Q393 213 442 184Q461 218 496 205C534 368 253 359 290 211Z','#ffaf76',8)+two(393,P('M325 232L349 245L328 256','none',7)+E(319,269,13,7,coral))+P('M382 262Q392 257 402 262L392 273Z',black,4)+E(392,289,14,11,black,3)),
+ s('吸面条','从嘟起的嘴里垂三根金面。','M390 286C363 312 422 350 390 386',[-12,0,12].map(x=>at(x,0,P('M390 290C363 312 422 350 390 386','none',13)+P('M390 290C363 312 422 350 390 386','none',7,yellow))).join('')+P('M298 359Q275 349 294 329M494 352Q477 338 495 320','none',5,white),yellow),
+ s('汤碗','把田的下半部兜成一个大碗。','M235 363Q255 530 397 517Q550 522 562 363',P('M324 503L322 538Q392 553 472 538L466 498Z',yellow,8)+P(rim,white,10),white),
+ s('碗沿','沿碗口封边，面条进碗啦。','M235 363Q397 389 562 363',P('M242 380Q407 409 557 379','none',6,'#23998a')+P('M230 362Q399 389 567 362','none',13)+two(398,P('M254 366C243 318 326 322 319 371Z','#ffc47c',7)+P('M282 353V368','none',5))),
+ s('分花格','在碗肚上画一横。','M267 437Q399 456 533 437',P('M260 434Q403 461 536 434','none',12)+two(398,at(326,418,E(0,0,10,8,'#278d7e')+E(0,-1,4,3,white),0,1))+two(398,at(341,477,smallHeart,0,.86))),
+ s('面面俱到','最后一竖，把碗写成田。','M396 379L397 514',P('M396 379L397 514','none',13)+P('M323 72Q305 47 321 30M369 85Q394 57 375 37','none',6,white)+diamond(214,91,.77)+diamond(529,334,.6)+diamond(204,503,.69)+at(518,524,smallHeart,14))
+ ];
+ add('soup','长寿面福','筷子架起一横，小羊吸面，碗底藏着田。','愿每一顿热饭，都有人陪你吃。',soup,.91);
+ const frame='M275 208Q336 191 390 209L398 230Q418 296 484 281Q526 266 526 206Q470 194 423 209L413 230H385Q364 302 303 276Q272 265 275 208Z';
+ const money=[
+ s('招财手','画一只左弯钩，托起一枚小铜钱。','M55 103Q87 169 126 170',P('M52 97Q87 162 125 166Q160 146 188 95','none',25)+at(118,94,coin,13,1.95),yellow),
+ s('短横','先写短横，像不像人民币符号？','M59 194L182 184',ink('M59 194L182 184',26)),
+ s('长横','第二横写得长一点。','M31 257L207 242',ink('M31 257L207 242',28)),
+ s('竖钩','从铜钱下面垂下来，笔尾一勾。','M121 156L125 494Q126 537 91 512',P('M121 157L125 493Q125 538 87 510','none',27)),
+ s('撒金币','撇出一枚金币，左右一起撒。','M71 311Q62 403 35 434',P('M71 312Q67 380 39 422M174 308L213 415','none',23)+at(51,430,coin,-15,1.15)+at(207,420,coin,28,1.04),yellow),
+ s('帽檐','右边这一横，给财神爷做帽檐。','M247 142Q398 113 554 132',two(400,P('M311 178Q225 165 235 85Q297 89 324 139Z',yellow,8)+P('M242 119L264 109M263 146L286 122','none',5))+P('M304 132Q297 57 391 57Q483 52 489 129Z','#dc2221',9)+P('M248 146Q390 109 552 138','none',25)+P('M256 144Q391 112 544 137','none',10,yellow)+at(397,99,coin,0,1.11)),
+ s('羊财神','用两边的波浪圈起一张笑脸。','M300 141Q230 149 258 199Q219 247 264 267Q247 323 330 339H470Q545 323 530 268Q588 221 538 201Q563 146 495 139',P('M300 141Q230 149 258 199Q219 247 264 267Q247 323 330 339H470Q545 323 530 268Q588 221 538 201Q563 146 495 139Z',white,9)+P('M289 236Q296 184 340 183Q362 180 373 159Q401 200 441 175Q445 192 474 191Q518 200 514 236L492 321H313Z','#f58f54',6)+P('M319 160Q342 177 355 149M469 165Q496 180 509 161','none',5)),
+ s('戴墨镜','一笔从左往右，戴上招财墨镜。','M272 208Q328 197 383 209L410 224L428 209Q476 197 528 211',P(frame,black,7)+P('M297 249L317 220M315 253L339 218M447 245L467 216M465 252L490 216','none',6,white)+P('M387 271L412 271L400 283Z',black,3)+P('M383 291Q395 306 400 288Q411 302 421 290','none',5)+diamond(524,203,.93),white),
+ s('金元宝','写一条向上弯的大弧，一夜暴富！','M242 352Q259 535 398 535Q541 535 562 352',P('M243 355Q237 306 313 342Q413 379 492 342Q558 301 563 354Q545 532 405 535Q265 541 243 355Z',yellow,10)+P('M268 389Q297 490 369 505M508 451L525 414','none',9,'#fff5b7'),yellow),
+ s('元宝肚','补上一道拱，让元宝鼓起来。','M312 363Q397 256 482 363',P('M305 370Q394 233 496 368Q407 441 305 370Z','#ffdc67',8)+P('M359 335Q388 313 414 320','none',7,white)+P('M257 350Q394 438 551 349','none',9),yellow),
+ s('钱眼','在元宝上写个扁方框。','M333 410L468 408L464 501H337Z',P('M330 409L468 407L464 497L335 500Z','#ffa031',8)),
+ s('分财','从左往右平分。','M332 452H466',P('M332 452L465 450','none',10)),
+ s('财到家','最后一竖，把财气装进田。','M399 409V497',P('M399 410L400 496','none',10)+diamond(194,66,.9)+diamond(566,284,.8)+diamond(38,516,.8)+at(197,516,ingot,9,.67)+spark(543,69,.62))];
+ add('cash','一夜暴富','「示」变成钱币，墨镜羊捧着一锭金元宝。','愿你赚得开心，也花得痛快。',money,.92);
+})();
+
+</script>
+<script>
+// New Year's picture puzzle: a jumping koi forms 礻 and the ram's present spells 2027.
+(() => {
+  const steps=[];
+  const ink='#3a1819',light='#fffbdb',pearl='#fffef1',apricot='#f3ae5d',
+        gold='#ffc339',saffron='#ee771b',lava='#f95026',cherry='#bd2027',
+        pink='#ff9a84',deep='#0b696d',aqua='#28c1ac',ice='#9af5ce';
+  const group=(art,t='')=>'<g stroke-linejoin="round" stroke-linecap="round"'+(t?' transform="'+t+'"':'')+'>'+art+'</g>';
+  const p=(d,c='none',w=0,s=ink)=>'<path d="'+d+'" fill="'+c+'"'+(w?' stroke="'+s+'" stroke-width="'+w+'"':'')+'/>';
+  const l=(d,w=5,c=ink)=>p(d,'none',w,c);
+  const e=(x,y,a,b,c,w=0,s=ink)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'"'+(w?' stroke="'+s+'" stroke-width="'+w+'"':'')+'/>';
+  const star=(x,y,r,c='#fff19a')=>group(p('M0 -12Q2 -2 11 0Q2 2 0 12Q-2 2 -11 0Q-2 -2 0 -12Z',c),'translate('+x+' '+y+') scale('+r/12+')');
+  const step=(name,tip,d,art)=>steps.push({name,tip,d,art:group(art)});
+  const pair=a=>a+group(a,'translate(824 0) scale(-1 1)');
+  const bubble=(x,y,r)=>e(x,y,r,r,aqua,r*.26)+e(x-r*.24,y-r*.28,r*.37,r*.29,pearl);
+  const plum=(x,y,size)=>group(Array.from({length:5},(_,k)=>group(e(0,-13,11,12,lava,3),'rotate('+72*k+')')).join('')+e(0,0,7.6,7.6,gold,3)+e(-1,-2,3,3,light),'translate('+x+' '+y+') scale('+size+')');
+
+  step('水花点','向右下甩一滴大水花，写出第一点。','M97 50Q143 62 159 110',
+    p('M84 46Q90 38 104 41C146 45 184 63 185 102C185 144 134 151 117 115C103 86 114 71 84 46Z',ice,10)
+    +p('M119 64C150 67 179 83 175 111C172 136 137 139 127 112C150 124 156 92 119 64',aqua)
+    +l('M119 60Q147 65 157 79',8,pearl)+e(162,92,4,5,pearl)
+    +p('M81 125Q36 111 44 89Q57 65 81 125Z',ice,6)+bubble(213,74,11)+star(69,61,10)+star(206,121,12));
+
+  step('立浪','从水面往上挑，立起示字旁的一竖。','M134 526Q146 419 139 285',
+    p('M106 296Q122 416 106 473Q102 491 94 496C71 482 46 498 52 522Q55 542 88 539Q109 550 134 547Q166 553 179 539C208 550 237 536 231 512C228 494 209 488 194 499Q171 478 171 423L171 265Z',light,10)
+    +p('M124 291C131 376 127 482 109 503C91 526 65 498 87 499Q65 497 63 516Q63 534 90 529Q115 541 136 535Q163 541 177 528C195 538 224 533 221 514C216 500 199 501 201 514Q194 502 181 507C158 480 154 331 160 293Z',aqua)
+    +p('M147 334Q146 478 130 495Q122 515 105 511Q119 527 136 513Q148 532 184 518Q157 514 155 420Z',deep)
+    +l('M118 475Q126 443 127 392',5,pearl)+l('M79 536Q67 532 67 523T83 512Q90 515 85 520M198 540Q222 537 219 520Q214 509 202 518',5,deep)
+    +p('M194 449Q189 406 214 411Q235 420 194 449Z',ice,6)+bubble(64,452,13)+star(205,470,12));
+
+  step('横鳍','向右拉一道金色鱼鳍，横画略向上。','M54 190Q122 191 199 168',
+    p('M192 155C145 138 117 170 81 163Q64 161 45 148Q30 179 55 196Q37 212 48 227Q65 245 107 228L196 191Z',gold,10)
+    +p('M50 168C74 190 112 168 150 169Q102 181 97 214Q73 230 52 220Q61 205 83 196Q60 195 50 168Z',saffron)
+    +l('M72 178Q93 183 121 172',6,light)+l('M56 194Q86 203 116 194',5,cherry));
+
+  step('摆尾','尾巴往左下舒展开，收住长撇。','M124 288Q99 334 40 369',
+    p('M126 317Q119 365 91 390C44 412 60 373 37 381Q32 375 45 355C76 330 57 299 38 282Q86 261 119 291Z',gold,10)
+    +p('M57 287Q75 306 103 316Q87 303 87 295Q101 303 116 328Q102 359 78 374Q82 359 77 352Q61 372 47 370Q81 330 57 287',lava)
+    +l('M88 325Q84 345 64 363M97 338Q96 355 88 360',5,apricot)+l('M54 282Q71 279 81 285',5,light));
+
+  step('跃龙门','沿长撇向上游，一条锦鲤跳出来！','M95 329Q131 215 213 168',
+    p('M91 333C96 299 79 245 116 196Q152 150 194 151C220 133 236 159 218 175C244 186 230 208 220 209Q212 287 135 302Q124 305 114 337Z',light,11)
+    +p('M97 308Q96 288 97 259Q104 273 122 276Q132 285 143 285Q132 297 119 294Q107 307 107 327L99 325Z',lava)
+    +p('M105 251C93 236 127 186 144 185C135 209 144 230 168 236Q169 257 142 262Q119 269 105 251',lava)
+    +p('M130 198Q167 146 205 160Q215 171 200 173Q172 167 166 202Q149 211 130 198',lava)
+    +p('M115 286C168 285 202 241 210 216Q196 204 218 203Q203 277 135 294Q125 295 117 308Z',saffron)
+    +l('M147 224Q167 252 195 233',6)
+    +l('M221 176Q204 186 204 194',6)
+    +e(173,192,23,23,pearl,7)+e(180,189,13,14,ink)+e(176,183,5,5,pearl)
+    +e(186,222,14,8,pink)+l('M165 217l-2 5M174 218l-2 6',3,cherry)
+    +l('M113 228q7 15 18 9M130 236q5 12 15 6M111 247q7 11 17 4M127 250q8 10 16 2',4,gold)
+    +l('M113 218Q121 204 130 196',6,pearl));
+
+  step('点金鳍','从鱼身向右下带出一片飘动的鳍。','M169 265Q209 302 213 354',
+    p('M155 259C181 243 229 277 221 323Q219 348 226 365C206 377 183 362 181 342Q165 356 156 338Q179 295 151 273Z',gold,9)
+    +p('M166 268Q203 278 211 306Q188 290 189 295Q219 329 207 357Q194 355 190 327Q176 309 166 268',saffron)
+    +l('M166 271Q186 298 182 327',5,cherry)+l('M207 307Q201 291 191 284',5,light)
+    +bubble(63,253,9)+star(69,422,14));
+
+  step('云朵横','从左向右画云朵横，小羊戴上绒帽。','M275 83Q402 62 542 78',
+    p('M266 93C244 73 268 46 295 57Q314 28 345 44Q370 21 404 40Q441 23 459 46Q499 30 522 58C555 47 575 82 548 102Q530 117 505 106Q481 119 445 107Q416 120 382 107Q355 118 334 106Q292 117 266 93Z',light,10)
+    +p('M263 79Q286 99 317 82Q345 105 375 85Q403 103 436 82Q457 99 491 84Q523 96 552 77Q548 105 507 96Q477 111 445 97Q415 110 380 97Q352 110 335 96Q283 109 263 79',apricot)
+    +l('M305 68Q316 50 336 58M361 58Q373 46 390 54M475 60Q491 48 503 64',8,pearl)
+    +l('M386 88C414 96 429 60 405 57Q386 56 392 71Q397 78 403 71',5,'#d18439')
+    +plum(500,74,1.02));
+
+  const horn=p('M345 170Q359 119 310 119C260 120 238 191 295 208Q324 214 345 170Z',gold,9)
+    +p('M298 130Q268 158 292 184Q320 209 339 163Q323 213 286 195Q246 168 298 130',saffron)
+    +l('M323 198C342 178 330 147 309 147C287 147 282 176 304 177Q316 177 312 167',6)
+    +l('M281 146l9 6M266 166l11 1M273 187l10-5',4,ink)+l('M300 133l13-3',6,light)
+    +p('M323 216Q284 192 254 224Q261 264 315 246Z',light,8)
+    +p('M270 228Q299 215 314 227Q288 249 270 228',pink);
+  step('卷羊角','从一边耳朵弯到另一边，卷起双角。','M276 173Q296 116 337 148Q412 119 488 148Q537 121 549 171',pair(horn));
+  step('小方脸','画一个上宽下窄的口，捏出小羊脸。','M313 146Q400 121 510 147L506 266Q412 299 319 267L313 153',
+    p('M304 168Q304 132 347 131Q398 122 476 130Q516 132 520 168L518 234Q516 284 469 290Q416 296 355 290Q305 286 305 242Z',light,10)
+    +p('M314 221C339 298 472 297 509 218Q521 278 467 284Q405 289 355 283Q310 277 314 221','#f9ce80')
+    +p('M312 166Q328 134 368 138Q390 163 421 136Q464 158 484 139Q508 151 510 176Q500 163 481 162Q463 182 424 161Q396 185 365 160Q337 180 312 166','#f9ce80')
+    +l('M314 155Q337 171 361 151Q397 175 423 150Q460 168 480 149Q500 165 513 157',6));
+  step('笑开颜','顺着笑脸划一道弧，小羊向你眨眼。','M348 205Q411 259 475 205',
+    e(362,200,15,20,ink)+e(365,193,5,6,pearl)+e(357,207,3,3,pearl)
+    +l('M445 201Q464 178 476 200M468 192l9-6',8)
+    +p('M400 211Q411 206 423 211Q412 231 400 211',ink)
+    +p('M390 230Q411 264 433 230Q426 217 411 222Q398 224 390 230',cherry,5)
+    +p('M399 236Q409 226 423 236Q411 246 399 236',pink)
+    +l('M387 224Q401 235 412 218Q425 235 438 224',6)
+    +pair(e(346,231,23,12,pink)+l('M338 229l-3 5M348 229l-3 5',3,lava))
+    +p('M375 294Q370 318 408 314Q449 317 450 293Q411 298 375 294',cherry,7));
+
+  step('礼盒田','把田的外框画成一只翡翠绿礼盒。','M285 328L538 328L538 530L285 530L285 328',
+    p('M282 345Q279 319 306 313L514 313Q543 314 545 342L545 516Q543 543 518 544L307 544Q282 543 282 517Z',deep,10)
+    +p('M293 344Q294 325 312 323H514Q533 326 533 342V510Q531 525 517 525H306Q292 524 293 507Z','#168b81')
+    +l('M297 387V350Q297 329 318 329H508M299 494V455M532 381V362',5,aqua)
+    +pair(group(p('M289 334Q263 315 259 353Q245 361 259 379Q262 404 287 399Q309 396 318 369Q319 351 289 334',light,8)
+      +p('M271 392Q265 378 276 365Q289 347 313 353Q327 376 295 393Z','#814632',7)
+      +l('M300 389L299 374',5),'translate(36 -1) scale(.85 1)')
+      +p('M313 545Q320 568 352 562L367 543Z','#804331',8)));
+  step('金十字','在盒子中央拉一根金带，系成十字。','M411 321L411 536',
+    p('M286 413L397 413L397 314H427V413H539V444H427V543H397V444H286Z',gold,7)
+    +l('M405 324V403M300 421H382M443 421H526M405 459V533',5,light)
+    +l('M419 353V410M295 436H388M431 436H531M419 457V534',5,saffron)
+    +p('M410 424Q377 400 372 417Q362 456 410 436Q448 456 451 421Q451 403 410 424Z',lava,6)
+    +e(412,429,13,14,gold,5)+e(410,425,4,4,light));
+
+  const number=(d)=>l(d,25,ink)+l(d,15,light)+l(d,3,'#fff');
+  const two='M335 359C337 333 381 334 370 359C366 373 342 374 333 393L375 393';
+  const zero='M474 340C444 340 440 394 471 394C501 394 504 340 474 340';
+  const two2='M329 478C331 452 380 453 369 478C365 492 340 493 329 512L374 512';
+  const seven='M453 460L499 460Q479 480 466 514';
+  step('写个二','左上从弯钩起笔，写出第一个 2。',two,number(two));
+  step('画个零','右上绕一圈，让 0 像一枚金币。',zero,number(zero));
+  step('再写二','左下再写一个 2，底边写平。',two2,number(two2));
+  step('迎新年','右下写个 7，收下小羊的新年礼。',seven,number(seven)+star(514,498,10)+star(311,464,9)+star(256,276,13)+star(547,285,18)+plum(215,549,.72));
+  window.cards.push({id:'koi',name:'锦鲤驮福',desc:'锦鲤跃成示字旁，小羊抱着一盒 2027。',bless:'愿你年年有余，惊喜满怀！',steps});
+})();
+
+</script>
+<script>
+(() => {
+'use strict';
+const ink='#1b1313',dry='#472623',sumi='#321e1c',gold='#ffcf65',pale='#fff0b8',silk='#fff4d5',tea='#bc6929',rust='#943816';
+const p=(d,c=ink)=>'<path d="'+d+'" fill="'+c+'"/>';
+const f=(d,c=gold,w=2)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
+const ring=(x,y,r,t,w)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+t+'" stroke-width="'+w+'" fill="none"/>';
+const dot=(x,y,r,t=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+t+'"/>';
+const g=(tx,b)=>'<g transform="'+tx+'">'+b+'</g>';
+const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+let seed=1526;
+const pick=()=> (seed=seed*16807%2147483647)/2147483647;
+function spray(x,y,rx,ry,num,t=ink,s=2){
+ return times(num,()=>{const a=pick()*6.283,m=pick();
+ const X=+(x+rx*m*Math.cos(a)).toFixed(1),Y=+(y+ry*m*Math.sin(a)).toFixed(1);
+ return dot(X,Y,(.15+pick()**3*s).toFixed(1),t)})
+}
+const petal=p('M0 1Q-11 -8 -6 -14Q-3 -18 0 -15Q6 -20 8 -12Q9 -6 0 1',silk);
+const bloom=(x,y,a,s)=>g('translate('+x+' '+y+')rotate('+a+')scale('+s+')',
+ times(5,i=>g('rotate('+i*72+')',petal+p('M0 0L-3 -11L0 -7L4 -12L2 -4',gold)))+
+ dot(0,0,4,tea)+times(9,i=>g('rotate('+i*40+')',f('M0 0V-7',rust,1)+dot(0,-7,1.1,rust))));
+const stars=(x,y,s)=>g('translate('+x+' '+y+')scale('+s+')',p('M0-14Q0-1 11 0Q0 2 0 15Q-1 1-11 0Q-1-1 0-14',pale));
+const steps=[];
+const add=(name,tip,d,art)=>steps.push({name,tip,d,art});
+// The moon is printed first, leaving the ink silhouette clean where it passes across it.
+add('月轮','从月顶顺时针绕一圈，先轻后重。','M357 59 A211 211 0 1 1 356 59',
+ ring(357,270,210,gold,2.1)+ring(357,270,202,gold,.85)+
+ p('M220 110C358 -3 527 80 561 228C528 105 378 10 220 110',gold)+
+ p('M549 357Q500 459 385 477Q488 470 549 357',pale)+
+ f('M482 128Q557 193 551 286M324 72Q217 92 176 180',pale,.8)+
+ times(100,i=>{const a=pick()*6.28,r=193+pick()*18;return dot((357+Math.cos(a)*r).toFixed(1),(270+Math.sin(a)*r).toFixed(1),(pick()*1.7).toFixed(1),gold)})+
+ stars(503,115,.72)+stars(545,153,.38)+stars(455,52,.7));
+add('梅点','起笔向右下顿，点出一枝白梅。','M80 57Q151 68 156 130',
+ p('M52 46L103 50 89 54Q159 54 175 91Q189 127 158 142Q142 147 128 118L132 128Q115 98 96 80L103 90L67 62L85 70Z')+
+ p('M100 64Q143 72 154 112L145 99L151 111L121 82',dry)+
+ f('M83 50Q112 47 149 62M49 51L89 75M116 109L138 139M170 138Q182 129 180 103',ink,1.6)+
+ p('M45 109L69 91L84 87L97 71L126 62L107 41L135 60L156 59L126 66L101 73L85 89L74 93Z',sumi)+
+ f('M107 75L140 62M91 83L80 102 61 114M127 61L126 43',gold,1.4)+
+ bloom(73,87,-10,.89)+bloom(113,53,37,1.13)+bloom(146,68,12,.53)+bloom(58,112,20,.43)+
+ spray(147,75,62,44,16,gold,3)+spray(157,123,27,32,10));
+add('横撇','横画向右上提，折锋撇出长弧。','M53 198Q159 178 211 164Q160 280 40 360',
+ p('M37 189Q49 179 54 182L68 187L119 178L115 176L182 153Q203 144 215 141Q241 146 247 165L235 180L216 191Q188 249 139 282L147 279Q83 346 29 367L49 346L32 356Q110 298 158 226L148 236L174 193Q107 206 80 223L62 224Q39 220 37 189')+
+ p('M68 213L190 172L119 202L133 201M196 195L164 240L167 225',dry)+
+ f('M59 175L70 181L122 171M58 232Q93 224 144 206M209 205Q136 322 38 366M206 143L189 144M167 151L115 168',ink,1.8)+
+ f('M62 198L94 194M95 192L139 181M151 181L166 173',gold,.95)+
+ spray(62,203,35,41,16)+spray(183,171,49,18,23,gold,2));
+add('悬针','交叉处落笔，行至半途渐收锋。','M142 251Q133 407 120 524',
+ p('M119 259Q146 235 172 255L163 272Q158 355 146 408L149 382Q145 467 117 533L115 515L109 534L106 499L104 510L100 468L105 490Q104 449 111 384L107 411Q118 333 119 259')+
+ p('M123 282Q111 444 119 480L143 302L141 340L153 281',sumi)+
+ f('M105 381L98 457M137 520L153 432M116 448L126 383M103 448L99 487',ink,1.2)+
+ f('M131 436L124 484M122 462L121 479M141 391L137 426',gold,.8)+spray(123,488,30,42,11));
+add('飞点','从竖画右侧提笔，写短促的斜点。','M163 280Q201 291 210 333',
+ p('M159 274Q206 277 223 309Q233 343 207 343Q196 343 188 324L191 336L171 300L177 304Z')+
+ p('M188 310L211 333L193 301',dry)+f('M176 287Q217 304 217 329',gold,1.3)+spray(201,306,30,36,7,gold));
+add('飞白横','稍稍向上运笔，写出月前的长横。','M211 110Q334 83 482 56',
+ p('M192 97L205 93L216 96L337 68L316 70L395 53L379 54L464 34L474 35L468 32Q509 31 524 54L518 61L490 68Q379 75 259 117L269 112L217 133L207 125L210 123Q195 112 192 97')+
+ p('M252 99L345 70L331 78L466 47L316 85L361 77L258 104',dry)+
+ f('M250 83L319 66M345 59L378 50M400 85L311 106M286 104L240 122M442 80L478 74',ink,1.7)+
+ f('M249 104L308 85M285 99L370 74M394 67L429 59M441 56L481 49',gold,1.1)+
+ spray(488,61,46,27,20)+spray(480,49,23,15,13,gold));
+// The negative space of 口 is the side of the ram's face.
+add('垂须','向左下行笔，收锋时带出山羊胡。','M306 158Q302 195 258 242Q253 307 210 386',
+ p('M303 180Q275 166 255 176Q228 181 220 204Q237 203 247 200L237 208Q271 205 303 180')+
+ p('M282 181L238 197L255 188L251 187',gold)+
+ p('M301 171Q238 167 244 128Q249 105 275 110Q291 112 289 125Q283 136 269 129Q281 128 276 121Q258 116 259 130Q267 149 306 144Z',ink)+
+ f('M298 157Q243 158 251 126Q254 113 269 115',gold,6)+
+ p('M309 135Q282 151 280 184L281 177Q271 199 245 219Q230 237 239 258Q241 270 234 287L242 279L236 311L232 335L239 325Q228 367 196 394Q229 382 245 361L238 378Q271 352 274 315L277 347Q290 316 286 281L297 294L323 240L329 170Z')+
+ p('M271 268Q258 282 265 325L254 314L259 338Q253 364 224 377Q253 351 246 327L250 332Q244 306 250 283L251 292Z',dry)+
+ f('M249 277Q244 337 221 355M275 294Q275 342 250 364M242 348Q236 369 211 385',gold,1.4)+
+ f('M230 291Q234 332 218 360M283 332Q276 358 239 391M249 357Q241 378 201 404',ink,1.4));
+add('首横折','横画顺着额头走，转折后向下收。','M302 151Q370 128 432 135Q436 203 414 239',
+ p('M284 157Q298 133 324 129L381 116L363 115Q423 104 460 131Q473 153 459 196Q438 221 444 239L475 266L451 259L491 295Q443 277 419 265L427 281L380 268Q346 267 319 286Q325 261 286 261Q250 268 242 249Q239 230 269 213L286 183Z')+
+ p('M298 162Q352 133 409 157Q387 206 404 227Q376 243 362 273L336 289Q352 263 337 246L310 257L282 259L264 255L251 245L261 228Q279 212 292 187Z',silk)+
+ p('M271 222L325 166L316 180Q340 149 382 171L355 198L326 229Q310 246 287 252L323 247L357 231Q355 250 351 261Q400 220 404 171L410 143L324 148L300 163L297 182Z','#e6b567')+
+ p('M415 206Q464 191 524 204L507 211L535 218Q496 248 460 239L468 248L412 233Z')+
+ p('M439 217Q473 202 506 216L481 218L501 221L460 229Z',gold)+
+ p('M420 216Q457 227 466 269L458 259Q462 275 478 286L435 261Z',sumi));
+add('收下颌','从嘴角横扫至耳下，收住羊脸。','M255 254Q328 270 424 228',
+ p('M247 249Q285 279 337 233L332 242Q348 239 369 215L358 222Q383 188 423 193Q450 192 460 223Q460 244 432 252L338 272L307 268Q251 281 247 249')+
+ p('M251 231Q260 230 272 240L265 253Q246 256 243 242Z')+
+ p('M247 239Q258 238 262 247L256 245Z',gold)+
+ f('M266 250Q278 255 293 241',ink,3)+
+ p('M290 196Q312 171 344 175L331 178L346 178L327 184L316 185L317 186Q305 194 290 196')+
+ p('M296 201Q322 179 343 185L330 191Q311 221 296 201')+
+ p('M300 201Q312 189 328 191Q310 212 300 201',gold)+dot(313,198,6.5)+dot(315,194,2.8,silk)+dot(310,200,1.2,silk)+
+ p('M299 214L325 210L299 220L312 215L286 227Z',tea)+f('M328 207L323 215M334 206L329 214M340 205L335 213','#d2693f',2.6)+
+ p('M351 260Q395 228 459 254Q434 269 426 299L398 305L330 315L342 285Z')+
+ p('M348 256L374 247L355 270L367 266L347 293L384 273L367 302L340 309L348 282L327 292L329 278Z',silk)+
+ f('M420 246L385 277M402 264L385 289M427 260L407 286',gold,1.5));
+add('盘羊角','从眉背向上绕，盘进角心再挑出。','M352 174C363 99 475 102 474 169C475 224 396 236 399 179Q406 151 436 174',
+ p('M335 193Q327 153 354 126Q376 98 424 97Q488 94 499 152Q499 224 432 238Q379 235 378 187Q376 148 417 143Q457 146 447 175Q443 194 428 193Q439 180 427 172Q409 165 408 184Q415 211 446 195Q475 174 448 142Q412 114 385 144L373 185L351 181Z')+
+ p('M341 184C329 125 387 98 427 102C481 102 504 148 484 192C459 239 393 239 385 189C380 161 404 144 422 149Q451 151 440 179Q437 161 421 165C391 168 407 219 446 204C480 191 475 132 429 125Q369 119 365 183Z',gold)+
+ p('M362 182Q375 115 436 129Q471 135 469 177Q458 127 419 136Q390 134 380 178L354 186Z',tea)+
+ p('M345 172C334 112 442 77 478 139C452 118 423 85 362 145Z',pale)+
+ p('M392 202Q435 248 477 193Q441 255 392 202',pale)+
+ f('M352 179Q357 114 421 113C482 113 498 177 460 208Q428 234 397 202Q378 167 407 157',rust,1.3)+
+ f('M342 163L364 171M345 147L366 158M355 132L372 146M370 119L381 135M388 109L395 127M408 105L410 125M428 104L425 125M448 108L439 128M465 116L451 135M479 132L463 144M486 151L468 158M487 170L469 170M484 188L466 182M472 204L458 193M459 217L451 201M440 225L435 207M421 224L424 208M404 217L412 203M391 201L407 194M385 185L403 185M389 169L405 174M400 155L412 168',rust,1.7)+
+ p('M348 193Q361 172 376 178Q386 223 432 238Q404 244 373 220L379 230L351 218L371 207Z')+
+ p('M353 184L370 178L374 199L364 191L357 214Z',silk)+f('M429 249Q452 251 470 269M321 140Q285 146 281 181M315 268Q327 282 354 265',gold,1.4));
+for(const step of steps.slice(6,10)) step.art=g('translate(19 5)scale(.95)',step.art);
+// The sides of 田 sweep into a pair of bent forelegs and a kicking hoof.
+add('腾前蹄','笔锋沿胸口下行，折向左踢出前蹄。','M293 329Q265 372 278 421L263 460L188 481',
+ p('M287 315L301 327L315 338Q291 359 298 390L296 379Q302 414 296 434L284 464L279 468Q266 484 217 481L218 484L194 491L181 474L220 458L243 454Q262 437 252 395L256 401Q252 340 287 315')+
+ p('M196 458L210 487L177 502L181 492L163 495Q162 474 196 458')+
+ p('M211 473L251 456Q273 435 265 409Q276 449 256 464Z',dry)+
+ f('M178 491L188 482M198 467L202 475M267 394Q259 358 289 329',gold,1.6)+
+ f('M257 337L246 380M248 400Q254 451 227 451M229 491L249 483',ink,1.4)+
+ spray(198,474,45,30,10));
+add('跃羊背','从肩头横掠到尾端，再折下写后腿。','M292 332Q402 315 489 306Q554 306 504 408L504 459',
+ p('M459 305Q517 311 551 258L553 275L570 258Q577 317 511 331Z')+
+ p('M497 317Q546 305 559 279Q554 310 523 313L536 311Z',silk)+
+ p('M275 329Q321 296 373 311L352 304Q388 302 410 305L405 301Q437 291 485 296Q509 297 522 305L530 298L525 312Q555 334 532 396Q520 424 543 447L558 461L548 478Q523 468 507 448L509 477L479 482Q467 446 487 399L480 401L484 381Q497 345 480 340Q430 334 387 350Q319 343 282 370Z')+
+ p('M544 448L566 462L570 493L558 483L553 495L530 463Z')+
+ p('M298 343Q335 323 365 334L354 334L370 329Q424 327 462 319L451 326L493 322L453 314L383 321L390 317Q334 309 298 343',dry)+
+ p('M297 356Q333 324 370 333L361 336L425 328L410 332L498 323Q476 337 418 338L423 335L337 349L344 346Z',gold)+
+ f('M449 310Q526 286 524 362M509 357Q489 387 497 420M521 436L539 455M556 465L560 483',gold,1.4)+
+ f('M525 323Q550 335 533 385M543 335Q545 373 536 392M426 290L493 293',ink,1.6)+
+ spray(502,317,49,30,9,gold,2));
+add('卧横','沿羊腹轻扫一横，让四格留白。','M272 415Q409 387 496 389',
+ p('M265 405Q299 405 350 390L342 397L436 377L423 382Q476 368 515 385L495 404L445 401Q374 405 272 434Z')+
+ p('M282 410Q326 405 362 395L349 402L401 392L354 405',dry)+
+ f('M304 429Q374 409 419 409M442 372L483 374M309 393L377 381',ink,1.45)+
+ f('M320 416L353 407M435 387L468 383',pale,.9));
+add('中竖','中竖向左微弯，落到羊腹。','M402 333C410 382 386 447 390 493',
+ p('M365 337Q391 308 416 319L427 342L416 348Q414 389 398 458L401 434L407 491L372 503Q356 473 376 403L370 415Q389 361 365 337')+
+ p('M399 352L388 444L391 429L397 459L394 432L402 395L395 399Z',dry)+
+ f('M401 356L391 392M371 481L374 457',gold,1.2)+
+ f('M423 359L417 378M365 434L361 481',ink,1.5));
+add('收田底','横托羊腹，收笔时挑出后蹄。','M242 503Q351 473 492 468Q505 486 471 512',
+ p('M224 490L240 488L245 490L273 484L252 480Q307 480 344 464L333 471Q389 469 433 457L421 455L494 449Q515 448 521 470L503 492L481 512L466 504L480 488Q430 483 383 503L393 495Q342 511 290 511L301 507L244 524Q221 517 224 490')+
+ p('M465 494L491 507Q479 526 443 527L453 516L434 518Z')+
+ p('M267 494L373 471L344 484L414 475L301 502L311 497Z',dry)+
+ f('M243 507L278 498M281 497L330 489M470 475L491 473M459 520L471 511',gold,1.2)+
+ f('M399 500Q435 487 458 491M273 521L341 506M317 468L384 459',ink,1.4)+
+ p('M464 485L439 492L440 488L414 493L451 479',tea)+spray(261,504,46,27,11,gold)+spray(368,488,93,43,11));
+add('踏祥云','盘出一朵祥云，向右提锋放长。','M77 409C66 395 92 391 91 409Q92 443 53 429C6 505 86 548 140 534Q160 497 181 541Q236 572 360 544Q477 549 535 532',
+ p('M49 419Q30 389 54 375Q68 363 77 378Q51 368 48 392Q49 407 65 409Q61 389 82 391Q101 393 96 418Q89 446 53 433Q23 481 53 509Q45 477 74 473Q94 465 100 492Q96 510 76 504Q64 500 74 490Q70 501 81 499Q101 492 82 480Q53 478 63 505Q79 539 125 532Q124 505 151 506Q174 504 183 528Q217 563 345 534L314 545Q399 528 436 540Q500 560 548 516Q513 566 424 551Q375 548 332 560Q227 581 182 553Q158 544 171 531Q166 507 143 517Q126 527 139 540Q57 560 35 489Q29 462 46 428L52 421Q96 443 88 404Q71 391 74 410L83 414Q75 427 49 419',gold)+
+ p('M125 544Q228 575 360 542Q251 590 125 544',pale)+
+ f('M52 435Q39 450 44 479M135 549Q150 526 160 534Q166 542 155 544M363 533Q403 521 421 533M444 543Q519 543 535 513',pale,1.5)+
+ p('M494 532Q535 500 551 512Q565 516 552 534Q554 522 543 521Q528 518 494 532',gold)+
+ spray(195,550,89,19,22,gold,2.5)+spray(480,533,80,28,20,pale)+
+ stars(185,524,.64)+stars(320,532,.52)+stars(64,449,.71)+stars(530,503,.54));
+window.cards.push({id:'cloud',name:'踏云墨羊',desc:'白梅点春，长须墨羊从福字里踏云而来。',bless:'愿你踏云而上，步步有福。',steps});
+})();
+
+</script>
+<script>
+(() => {
+  // Winter needlework. Each piece is sewn into the letter as the pen moves.
+  const ink='#392036', deep='#713039', light='#fff7da', wool='#fffdf0', shadow='#f8cda0',
+        coral='#f55859', rose='#f4878a', red='#bc3249', gold='#ffb934', shine='#ffed85', caramel='#dd6c25',
+        mint='#52c8b2', green='#178980', dark='#174959', blue='#275672';
+  const path=(d,fill='none',width=0,stroke=ink)=>'<path d="'+d+'" fill="'+fill+'"'+(width?' stroke="'+stroke+'" stroke-width="'+width+'"':'')+'/>';
+  const line=(d,width,stroke=ink)=>path(d,'none',width,stroke);
+  const oval=(x,y,rx,ry,col,w=0,stroke=ink)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+col+'"'+(w?' stroke="'+stroke+'" stroke-width="'+w+'"':'')+'/>';
+  const dot=(x,y,r,col,w=0,s=ink)=>oval(x,y,r,r,col,w,s);
+  const group=(t,art)=>'<g transform="'+t+'">'+art+'</g>';
+  const turn=(x,y,a,z,art)=>group('translate('+x+' '+y+') rotate('+a+') scale('+z+')',art);
+  const flip=art=>group('translate(800 0) scale(-1 1)',art);
+  const pair=art=>art+flip(art);
+  const repeat=(count,make)=>Array.from({length:count},(_,k)=>make(k)).join('');
+  function snow(x,y,size,color){
+    const flake=repeat(6,n=>group('rotate('+(n*60)+')',line('M0 0V-15M-4 -11L0 -7L4 -11',2.7,color)));
+    return turn(x,y,0,size/15,flake)
+  }
+  const glint=(x,y,r)=>turn(x,y,0,r/12,path('M0 -14Q1 -1 11 0Q1 1 0 14Q-1 1 -11 0Q-1 -1 0 -14',shine));
+  const seed=(x,y,r=0,col=light)=>turn(x,y,r,1,line('M-4 -3Q-1 -1 0 3Q1 -1 4 -3',2.7,col));
+  const stitches=(x,y,n,dx,dy,col=light,r=0)=>repeat(n,i=>seed(x+i*dx,y+i*dy,r,col));
+  const steps=[];
+  const add=(name,tip,d,svg)=>steps.push({name,tip,d,art:'<g stroke-linecap="round" stroke-linejoin="round">'+svg+'</g>'});
+
+  // A pair of bamboo needles and a twisted wool ball replace the first dot.
+  const needle=line('M0 0V107',12)+line('M0 0V107',6,gold)+line('M-1 2V52',2.4,shine)
+    +dot(0,0,9,gold,4)+dot(-2,-3,3,shine);
+  add('绕线团','绕出毛线球，拿它当第一点。','M135 51C202 51 205 155 134 155C67 155 65 53 135 51',
+    turn(69,47,-39,1,needle)+turn(201,42,38,1,needle)
+    +line('M151 139Q184 161 137 173Q116 180 126 210',11)+line('M151 139Q184 161 137 173Q116 180 126 210',5,light)
+    +dot(134,104,54,coral,7)+path('M85 117C114 140 159 143 184 87Q189 144 139 154Q99 157 85 117',red)
+    +path('M89 92C95 57 144 40 173 75C140 70 119 81 89 92',rose)
+    +line('M89 75Q142 79 169 142M102 62Q160 76 179 125M123 53Q177 73 185 107M83 92Q119 85 155 153M83 105Q109 100 136 155',4.4,deep)
+    +path('M82 99Q120 62 171 68Q189 82 184 110Q135 103 103 146Q81 131 82 99',coral,5)
+    +line('M84 116Q127 71 179 81M91 131Q128 90 185 94',4.8,deep)
+    +line('M91 99L103 90M103 107L115 98M116 114L125 108M130 62L140 64',4,light)
+    +glint(46,122,10)+glint(218,107,7)+dot(201,145,4,shine));
+  const bend='M57 210Q122 203 194 199Q142 297 53 348';
+  add('拉出横撇','把线往右拉，再弯回左下。',bend,
+    line(bend,53)+line(bend,40,caramel)+line('M55 207Q123 200 193 196Q141 292 46 345',32,gold)
+    +line('M53 198Q123 188 179 188M153 239Q101 305 41 337',5.6,shine)
+    +repeat(6,i=>turn(63+i*19,209-i*1.5,-5,1,line('M5 -16Q-7 -1 -5 18',3.9,caramel)))
+    +repeat(8,i=>{const u=(i+1)/9;return turn(194-104*u-42*u*u,199+196*u-47*u*u,123+23*u,1,line('M5 -17Q-8 -3 -4 16',3.8,caramel))})
+    +line('M80 194L102 192M71 322L92 307',4,wool));
+  const fringe=repeat(6,i=>turn(107+i*11,510,10-i*3,1,line('M0 -2V35',11)+line('M0 0V34',6,i%2?light:gold)));
+  add('织长竖','往下织一条长围巾，尾巴留穗。','M144 288Q134 374 140 453L134 526',
+    fringe+path('M118 285Q146 290 165 276C174 347 158 428 169 495Q169 516 146 517L111 514Q96 514 100 494C109 419 99 354 118 285Z',mint,7)
+    +path('M119 292Q124 294 127 292C109 368 132 446 115 511L107 507Q113 424 110 383Q110 345 119 292',green)
+    +line('M158 296Q162 366 155 431M155 444L157 478',5,'#a9f8d8')
+    +path('M109 400L162 403V446L108 443Z',coral,4)
+    +path('M105 478L165 481L166 501Q165 511 151 512L109 510Q104 507 105 498Z',light,3.5)
+    +snow(136,424,14,light)+line('M113 482V505M125 483V507M137 484V508M149 485V509M160 485V505',3,shadow)
+    +stitches(129,315,6,-.5,14,green)+stitches(145,321,6,-.5,14,light)
+    +stitches(123,457,2,-1,12,green)+stitches(142,457,2,-1,12,light)
+    +snow(57,454,19,light)+glint(82,400,11)+glint(205,493,13)+dot(185,465,4,light));
+  add('送手套','右下斜点变成一只小手套。','M165 314Q189 324 209 365',
+    turn(171,311,-33,1,
+      path('M-22 5V51C-21 86 30 85 28 51L28 40C52 38 49 10 25 15L19 1Z',coral,6)
+      +path('M-18 16L-8 16Q-17 68 16 68Q-22 77 -18 42Z',red)
+      +line('M18 48Q18 56 11 60',4.5,rose)+snow(1,44,13,light)
+      +path('M-26 0Q-26 -10 -14 -10H16Q27 -10 27 0V8Q26 17 17 17H-17Q-27 17 -26 6Z',wool,5)
+      +line('M-16 -3V10M-5 -4V10M6 -4V10M17 -3V10',3.7,shadow)));
+
+  // Horizontal hat, curled horns and an almond-shaped, fleecy face.
+  const tuft=path('M-20 2Q-28 -13 -13 -16Q-9 -28 3 -20Q17 -25 17 -13Q29 -7 20 6Q25 19 10 18Q1 31 -9 19Q-24 20 -20 2Z',wool,5)
+    +path('M-16 6Q-7 12 -2 9Q9 14 18 6Q18 16 9 14Q-1 25 -8 15Q-18 17 -16 6Z',shadow);
+  add('戴冬帽','把横画织厚，做一顶翻边冬帽。','M264 109Q397 95 537 109',
+    path('M278 112Q302 32 381 31Q427 29 471 55Q504 60 531 54Q516 72 517 107Z',mint,7)
+    +path('M286 105Q351 53 479 68Q507 74 529 54L513 100Z',green)
+    +line('M318 64Q378 14 471 61',6,'#acebce')
+    +path('M303 71Q380 44 479 67L503 89Q381 69 283 96Z',coral,4)
+    +stitches(334,72,4,15,-1.8)+stitches(411,67,5,14,1.5)
+    +path('M262 91Q402 77 537 91Q553 93 550 112Q551 136 531 136Q405 125 267 136Q244 135 246 111Q245 94 262 91Z',light,7)
+    +path('M252 115Q400 108 547 115Q548 134 534 132Q398 121 266 132Q253 132 252 115',shadow)
+    +repeat(18,i=>turn(264+16*i,107+Math.pow(i-8.5,2)*.074,(i-9)*.9,1,line('M1 -13Q-4 1 0 13',3.2,'#d89560')))
+    +turn(537,55,-12,1.08,tuft)+glint(254,49,9));
+  const ear=path('M302 226Q280 215 251 231Q228 246 246 266Q269 282 313 249Z',light,6)
+      +path('M298 235Q264 230 247 253Q266 270 298 242Z','#ff9c86')
+      +line('M250 246Q260 237 274 237',3.2,'#e76160');
+  const horn=ear+path('M339 166C304 117 230 151 233 195C235 239 283 249 302 214Q327 206 339 166Z',gold,7)
+     +path('M290 214Q267 235 246 209Q267 231 283 208Q287 193 274 191Q305 182 290 214',caramel)
+     +line('M318 158Q265 130 244 181',5,shine)
+     +line('M299 216C318 164 253 162 258 196Q262 211 277 203',5.6,deep)
+     +line('M267 153Q280 160 282 172M248 166Q260 166 264 177M237 190Q246 186 253 192M244 213Q248 205 254 205M265 230L266 218',3.5,caramel);
+  add('盘左角','从帽沿下向左盘出金角。','M318 173C286 139 233 179 254 210Q276 236 287 203Q284 181 270 196',horn);
+  add('盘右角','镜子里的另一只卷角也织上。','M482 173C514 139 567 179 546 210Q524 236 513 203Q516 181 530 196',flip(horn));
+  add('绕绒毛','绕一个软乎乎的口，给羊留张脸。','M312 222Q298 151 395 157Q498 147 489 228Q484 289 396 288Q310 292 312 222',
+    path('M315 292Q344 273 400 279Q457 272 486 295L515 354H287Z',wool,6)
+    +path('M316 290Q400 271 485 290L478 312Q399 336 322 312Z',coral,5)
+    +line('M331 298L335 308M343 300L346 312M456 300L454 312M468 297L465 308',3,light)
+    +path('M309 192Q291 153 331 148Q353 126 378 145Q401 126 424 145Q455 129 471 152Q508 152 493 192Q519 222 498 240Q504 273 477 275Q474 303 441 293Q426 308 398 296Q372 307 350 292Q319 300 315 273Q281 269 297 235Q277 214 309 192Z',wool,7)
+    +path('M303 238Q306 268 336 260Q345 287 371 277Q400 293 433 277Q457 284 468 262Q483 266 494 246Q490 273 472 270Q467 297 440 289Q424 304 400 292Q377 305 353 288Q323 297 321 269Q294 265 303 238',shadow)
+    +path('M326 206C329 155 470 155 474 208Q491 274 401 280Q310 271 326 206Z','#ffd3a5',5.5)
+    +path('M333 227Q352 265 406 264Q452 265 470 230Q468 271 402 277Q335 272 333 227','#ffaf85')
+    +path('M319 183Q318 140 356 154Q370 131 392 147Q420 133 440 154Q475 142 484 182Q478 204 453 188Q434 205 417 190Q399 212 383 190Q354 205 343 187Q324 201 319 183Z',wool,5.3)
+    +line('M383 171Q402 182 407 164Q408 154 395 158',3.5,'#e6ae71'));
+  const eye=oval(363,222,9.7,13,ink)+dot(365,217,3.6,wool)+dot(359,226,2,wool)
+     +oval(346,241,14,7,'#ff7b76')+line('M342 238L340 242M349 238L347 242',2.3,light);
+  add('绣笑脸','顺着脸颊轻扫一笔，绣好笑脸。','M354 222Q396 249 445 222',
+    pair(eye)+path('M390 232Q397 226 410 232Q411 236 400 241Q391 237 390 232',ink)
+    +path('M388 246Q399 250 412 246Q410 263 400 262Q390 262 388 246',red,3.6)
+    +line('M400 239Q399 249 385 246M400 239Q402 249 415 246',3.7)
+    +line('M396 257Q400 253 404 257',3.8,'#ff8b87'));
+
+  const box='M298 332Q269 332 269 360V507Q269 535 297 535H503Q531 535 531 507V360Q531 332 503 332Z';
+  add('织毯边','弯一圈，给小羊织块田字毯。','M401 332H504Q531 332 531 360V507Q531 535 503 535H297Q269 535 269 507V360Q269 332 298 332H401',
+    path(box,blue,38)+path(box,blue,25,light)+line(box,3,'#bb793f')
+    +repeat(16,i=>line('M'+(290+i*14.4)+' 323v17M'+(290+i*14.4)+' 527v17',3,shadow))
+    +repeat(10,i=>line('M261 '+(367+i*15)+'h16M523 '+(367+i*15)+'h16',3,shadow))
+    +repeat(11,j=>stitches(292+(j%2)*6,358+15*j,15,15,0,'#326684')));
+  const ribbon=d=>line(d,36)+line(d,24,mint);
+  add('横织','左手拉到右手，把毯子分两层。','M274 433H526',
+    ribbon('M271 433H529')+line('M277 441H523',5,green)+stitches(281,432,18,14,0,light));
+  add('竖织','穿一条竖线，留出四个小方格。','M400 331V536',
+    ribbon('M400 335V532')+line('M392 339V530',5,green)
+    +stitches(401,347,13,0,14,light)+turn(400,433,0,1,path('M-13 -12Q-24 -20 -21 5Q-23 20 0 10Q22 19 21 4Q24 -19 12 -12L0 -6Z',coral,4)+dot(0,2,8,gold,3)));
+  const digit=d=>line(d,23,ink)+line(d,15,gold)+line(d,9,shine)
+    +'<path d="'+d+'" stroke="#bd5e24" stroke-dasharray="3 7" fill="none" stroke-width="2.4"/>';
+  const two=(x,y)=>'M'+(x-23)+' '+(y-12)+'c0 -24 43 -25 44 -5c3 18 -28 24 -43 43h46';
+  const zero='M463 356C431 356 430 411 463 411C498 411 497 356 463 356Z';
+  const seven='M440 459H488Q470 477 454 509';
+  add('起笔２','弯下脖子，写出新年的第一个二。',two(335,382),digit(two(335,382)));
+  add('绕圈０','在右上格，绕出一枚圆圆的零。',zero,digit(zero));
+  add('再写２','左下格再写一个二。',two(335,484),digit(two(335,484)));
+  const hoof=path('M277 354Q254 333 241 349Q223 363 245 387Q260 403 274 395Q290 388 277 354Z',light,6)
+    +path('M240 374Q236 355 250 355Q270 359 275 381Q267 395 250 387Z','#824853',4)
+    +line('M259 389L251 376',4)+line('M246 363L250 361',3,rose);
+  add('收笔７','补上七，小羊就抱住新年啦！',seven,digit(seven)+pair(hoof)
+    +snow(200,426,12,light)+glint(545,298,9)+glint(48,521,7)+glint(227,533,5));
+  window.cards.push({id:'wool',name:'雪绒织福',desc:'毛线织成示字旁，小羊捧着一床写着 2027 的毯子。',bless:'愿你四季都有暖暖的拥抱',steps});
+})();
+
+</script>
+<script>
+(()=>{
+const ink='#211514',gold='#ffcd39';
+const pos=(x,y,r,a,body)=>'<g transform="translate('+x+' '+y+') scale('+r+') rotate('+a+')">'+body+'</g>';
+const path=(d,c='none',w=6,l=ink)=>'<path d="'+d+'" fill="'+c+'" stroke="'+l+'" stroke-width="'+w+'"/>';
+const jewel=path('M0 -19 Q4 -5 13 0Q3 4 0 18Q-3 4 -13 0Q-3 -5 0 -19Z',gold,4);
+const cash=path('M-48 -11Q-32 -23 -17 -7Q0 5 21 -10Q40 -23 47 -10Q52 20 10 27 Q-39 32 -48 -11Z',gold)+path('M-17 -7Q-10 -42 12 -23Q19 -16 18 -6Q0 8 -17 -7Z',gold);
+const heart=path('M0 17C-48 -11 -9 -24 0 -7C11 -28 40 -8 0 17',gold,4);
+const luck=path('M-33 0a33 33 0 1 0 66 0a33 33 0 1 0-66 0M-9 -9H9V9H-9Z',gold,6).replace('<path','<path fill-rule="evenodd"');
+const burst=Array.from({length:13},(_,i)=>pos(0,0,1,i*27.69,path('M-4 -13Q-7 -37 5 -'+[61,48,37][i%3]+'Q0 -31 -4 -13Z',gold,1,gold))).join('');
+function ornaments(k){
+ const m=k==='cloud',sn=k==='wool';
+ const featured=({peek:cash,cash:luck,soup:heart,cloud:jewel,koi:cash,wool:heart})[k]||jewel;
+ return pos(0,-348,m?.84:.99,-10,featured)+pos(-93,-301,.87,15,jewel)+pos(96,-316,.61,4,jewel)
+  +pos(28,348,.94,7,k==='peek'?cash:featured)+pos(-67,311,.55,-8,jewel)
+  +pos(-356,-6,.9,6,m?jewel:burst)+pos(364,-12,.76,11,m||sn?jewel:burst)
+  +pos(99,297,.76,12,jewel)+pos(1,-426,.5,-7,jewel)
+}
+let seed=53;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+const flecks=Array.from({length:188},()=>{const x=rand()*976-488,y=rand()*976-488;if(Math.abs(x)+Math.abs(y)>462||Math.abs(x)<296&&Math.abs(y)<260)return '';return pos(x.toFixed(1),y.toFixed(1),(.45+rand()).toFixed(2),Math.floor(rand()*360),'<path fill="#ffdb64" d="M-3 -1L1 -2L5 1L2 2L-3 1Z"/>')}).join('');
+const vars={
+ peek:['#f93d25','#e82718',.944],cash:['#fa4723','#cd2013',.896],soup:['#ed492d','#d42519',.923],cloud:['#ed3925','#cb2014',.865],wool:['#ed4334','#c92118',.88],koi:['#f54427','#cd211b',.89]
+};
+function parts(c,diamond=true){
+ const [light,dark,f]=vars[c.id],k=diamond?f:1.544;
+ const paper=diamond?'M500 10L990 500L500 990L10 500Z':'M14 14H986V986H14Z';
+ const bg='<defs><radialGradient id="paper'+c.id+'" cx="42%" cy="36%" r="72%"><stop stop-color="'+light+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient></defs>'+path(paper,'url(#paper'+c.id+')',1,dark)
+  +pos(500,500,1,0,diamond?flecks:'<rect x="-474" y="-474" width="948" height="948" rx="3" stroke="#ffdc75" stroke-width="3" fill="none"/>');
+ const ornament=diamond?pos(500,500,1,0,ornaments(c.id)):'';
+ return {k,bg,ornament,transform:'translate(500 500) scale('+k+') translate(-300 -300)'};
+}
+function svg(c,n=c.steps.length,diamond=true,size=1000,lines=false){
+ const m=parts(c,diamond);
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+size+'" height="'+size+'" viewBox="0 0 1000 1000" stroke-linecap="round" stroke-linejoin="round">'+(lines?'':m.bg)+(n>=c.steps.length?m.ornament:'')+'<g transform="'+m.transform+'">'+c.steps.slice(0,n).map(s=>s.art).join('')+'</g></svg>'
+}
+window.fuPaper={parts,svg};
+})();
+
+</script>
+<script>
+// The coordinate system for every mascot, including the two little lambs, is 320 × 300.
+(() => {
+  let serial = 0;
+  const names = {
+    tutor: '提笔的小羊老师', gold: '招财金羊', fat: '暴富肥羊',
+    tired: '熬夜打工羊', bbq: '羊肉串', triple: '三羊开泰'
+  };
+  const ink = '#51291f', dark = '#351c1a', ivory = '#fff9e5', peach = '#f69b7e';
+  const path = (d, fill = 'none', width = 0, stroke = ink) =>
+    `<path d="${d}" fill="${fill}" stroke="${width ? stroke : 'none'}" stroke-width="${width}"/>`;
+  const oval = (x,y,rx,ry,c,w=0,s=ink) =>
+    `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" stroke="${w ? s : 'none'}" stroke-width="${w}"/>`;
+  const group = (transform, content) => `<g transform="${transform}">${content}</g>`;
+  const mirror = content => group('translate(320 0) scale(-1 1)', content);
+  const both = content => content + mirror(content);
+  const star = (x,y,r,c='#ffcf55',w=1.8) => group(`translate(${x} ${y}) scale(${r/10})`,
+    path('M0-13 Q1-2 10 0 Q1 2 0 13 Q-1 2-10 0 Q-1-2 0-13Z',c,w,'#a8531e'));
+
+  window.sheepArt = (kind = 'tutor', mood = 'happy') => {
+    if (!Object.prototype.hasOwnProperty.call(names,kind)) kind = 'tutor';
+    const id = 'newyearLamb' + (++serial);
+    const color = key => `url(#${id}-${key})`;
+    const fleece = color('wool'), face = color('face'), red = color('red');
+    const gold = color('gold'), vermeil = color('vermeil'), hoof = color('hoof');
+    const gradient = (name, a,b,c,mid=64) =>
+      `<linearGradient id="${id}-${name}" x1="35%" y1="0%" x2="52%" y2="100%">
+      <stop stop-color="${a}"/><stop offset="${mid}%" stop-color="${b}"/><stop offset="100%" stop-color="${c}"/></linearGradient>`;
+    const defs = gradient('wool','#fffff9','#fff5de','#eec399',74)
+      + gradient('face','#ffdaa4','#ffebc6','#ffc58c')
+      + gradient('gold','#ffed95','#ffc03b','#dd6b12',58)
+      + gradient('vermeil','#ffbf31','#ed8324','#b44d1b')
+      + gradient('red','#ff6337','#e12e22','#951521',53)
+      + gradient('teal','#65c6bc','#258c8a','#185056')
+      + gradient('hoof','#774435','#53291f','#35191a');
+    const animation = (effect, content) => `<g class="${id}-${effect}">${content}</g>`;
+
+    const ear = animation('ear',
+      path('M75 107Q31 94 8 131C19 156 53 166 79 129Z',fleece,4.5)
+      + path('M20 131Q39 116 63 120Q45 152 20 131Z',peach,2.5,'#c2674c')
+      + path('M22 131Q38 123 49 126','none',3,'#ffceb0'));
+    const horn = path('M109 82C104 43 80 22 48 30C9 40 1 92 31 113C55 132 92 111 84 81C81 63 64 55 45 65C54 46 87 55 91 90Z',gold,5)
+      + path('M86 78C87 55 62 39 43 56C18 77 39 113 62 104C79 98 76 73 60 73C48 73 46 90 57 91','none',5,'#ab4d18')
+      + path('M90 52Q70 24 42 41M34 46Q22 56 22 71M41 91Q48 103 61 97','none',4,'#fff1a2')
+      + path('M67 31Q73 42 66 50M39 35Q40 48 51 51M18 57Q23 65 34 65M17 86Q22 81 32 82M33 110Q31 101 41 99','none',3,'#c26720')
+      + oval(34,56,3,3,'#fffbd0');
+    const skull = path('M65 97C49 72 65 45 91 44C96 20 121 13 138 23C152 3 185 9 192 26C216 16 243 37 239 58C262 63 270 91 254 107C282 122 273 153 256 159C267 180 246 207 224 200C216 221 186 224 171 212C155 231 123 217 121 208C96 219 74 203 76 187C49 186 39 161 51 143C34 129 43 105 65 97Z',fleece,5)
+      + path('M95 83C114 67 196 60 220 79Q246 92 246 122C267 146 244 193 206 190C181 206 141 206 117 193C76 195 54 154 73 125Q70 99 95 83Z',face,4.5)
+      + path('M80 124Q78 101 101 95C117 109 142 102 148 94Q172 116 198 92Q221 100 241 117Q240 72 173 65Q97 61 80 124Z','#f4b882');
+    const bangs = path('M67 79Q65 58 93 53Q99 25 128 33Q147 6 176 25Q209 18 219 45Q247 48 252 78Q250 109 223 97Q214 88 214 81C198 102 170 104 158 88C142 108 109 104 104 86Q81 109 67 79Z',fleece)
+      + path('M65 82Q75 103 98 91Q106 88 105 79C110 104 144 102 156 85C171 106 207 99 214 78Q215 93 230 97Q244 99 252 84','none',4.5)
+      + path('M133 55C140 28 185 36 181 64C180 84 147 86 149 66Q151 54 163 60M84 69Q89 55 104 58M203 47Q220 44 226 58','none',4,'#da9c61')
+      + path('M117 43Q121 36 133 36M143 31Q156 16 175 30M192 38Q203 36 210 42','none',6,'#fff');
+    const cheeks = both(oval(99,154,17.5,10,'#ff9980')
+      + path('M93 152l-2 4M101 151l-2 5M109 151l-2 5','none',2.4,'#ffdfb5'));
+
+    function expression(type, action) {
+      const sleepy = type === 'tired', smug = action === 'smug', wow = action === 'surprised';
+      const glint = type === 'gold' && !wow;
+      let eyes;
+      if (sleepy) {
+        eyes = both(path('M95 129Q117 119 140 134C144 162 101 166 95 129Z','#986871')
+          + path('M95 126Q115 131 138 127Q135 144 118 144Q103 145 95 126Z',ivory,3)
+          + oval(118,134,7,7,dark)
+          + path('M95 126L140 128','none',5)
+          + path('M109 113Q123 116 132 110','none',4));
+      } else if (type === 'fat') {
+        eyes = path('M80 119L94 125M240 119L226 125M144 125Q160 118 176 125','none',6)
+          + both(path('M89 120Q116 114 148 121Q151 151 122 151Q94 154 89 120Z',dark,5)
+            + path('M99 132L113 121M107 141L132 121','none',5,'#9f6b52')
+            + star(137,131,6,'#fff7ce',0));
+      } else if (smug || type === 'mini') {
+        eyes = both(path('M103 135Q117 117 131 135','none',7)
+          + path('M106 111Q117 110 128 105','none',3.5));
+      } else {
+        eyes = both(path(wow?'M105 107Q116 96 128 104':'M108 112Q117 106 126 110','none',4)
+          + oval(119,133,wow?15:12,wow?18:15,dark)
+          + (glint ? star(119,132,10,'#ffe063',0) :
+            oval(115,127,4.6,4.6,'white') + oval(123,138,2.4,2.4,'#ffd88c')));
+      }
+      const nose = path('M153 145Q160 142 167 145Q170 148 160 154Q150 148 153 145Z',ink,1.8);
+      let mouth = path('M146 159Q160 165 174 159C173 187 147 187 146 159Z','#7c2824',3.4)
+        + path('M151 172Q160 166 169 172Q160 184 151 172Z','#ff827b')
+        + path('M160 153V161','none',3);
+      if (smug || type === 'fat') mouth = path('M160 153V158Q151 172 140 159M160 158Q173 172 180 153','none',4);
+      if (wow) mouth = oval(160,169,8,10,'#7c2824',3) + oval(160,173,5,3,'#ff8778');
+      if (sleepy) mouth = path('M150 171Q159 163 170 171','none',4);
+      return cheeks + (type === 'fat' ? eyes : animation('blink',eyes)) + nose + mouth;
+    }
+
+    const body = both(path('M104 245L137 248L139 276Q132 293 109 285Q96 278 104 245Z',fleece,4)
+        + path('M103 267Q121 262 139 270L139 280C132 295 98 292 103 267Z',hoof,4)
+        + path('M118 278l1 9','none',3,dark))
+      + path('M104 187Q79 191 84 216Q67 235 91 249Q88 272 119 267Q129 282 151 273Q169 285 192 269Q221 277 225 255Q247 245 234 224Q245 201 216 190Z',fleece,4.5)
+      + path('M108 246Q114 258 128 252M186 255Q202 262 208 247','none',3.5,'#dfae79');
+    function scarf(c) {
+      return path('M112 206C89 201 78 236 48 217Q54 255 96 245L128 221Z',c,4)
+        + path('M66 224Q68 238 82 246M74 223Q76 235 91 243','none',3,'#ffcc64')
+        + path('M89 201Q99 182 120 189L219 182Q240 201 222 222Q158 254 95 225Q85 216 89 201Z',c,4.5)
+        + path('M100 220Q156 244 216 218','none',3,'#ffca59');
+    }
+    const bell = oval(160,231,17,17,gold,3.5)
+      + path('M145 230Q162 236 176 230','none',3,'#a35317')
+      + oval(160,238,4,4,ink) + path('M160 239v8','none',3.5)
+      + oval(154,224,4,3,ivory);
+
+    const paw = path('M94 212C72 211 72 233 84 239Q86 253 107 246Q122 249 128 234Q128 220 111 220Z',fleece,4)
+      + path('M108 225Q108 240 119 244Q136 245 138 229Q132 216 108 225Z',hoof,4)
+      + path('M128 232l7-3','none',3,dark);
+    const brush = group('translate(219 233) rotate(23)',
+        path('M-6 44V-99H6V44Q0 57-6 44Z','#d97929',4)
+        + path('M-1 41V-94','none',2.3,'#ffcd62')
+        + path('M-9-78V-99H9V-78Z',hoof,3)
+        + path('M-8-83H8M-8-95H8','none',2.5,'#ffdb76')
+        + path('M-8-98C-27-120 0-130-7-154Q20-130 9-98Z',ivory,4)
+        + path('M-15-115Q-18-124-7-154Q8-139 12-116L2-122L-3-113L-6-121Z',dark,2)
+        + path('M-10-124Q-4-130-5-139','none',2,'#b28d6b'));
+    const ingot = oval(160,224,44,32,gold,4)
+      + path('M91 203Q160 245 229 203L209 254Q160 279 111 254Z',gold,4.5)
+      + path('M109 220Q160 246 211 220L203 241Q160 264 117 241Z',vermeil,2,'#c86617')
+      + path('M127 217Q132 204 150 201M120 254Q139 261 153 261','none',4,'#fff8b6')
+      + star(160,243,12,'#ffe980',0) + star(190,203,9,ivory,0);
+    const coin = oval(160,242,32,32,gold,4)
+      + oval(160,242,23,23,vermeil,3,'#c06a18')
+      + path('M150 232H170V252H150Z','#9e3426',4,'#ffdf70')
+      + path('M139 229Q145 220 156 218','none',4,'#ffffb6');
+    const mug = path('M191 232C223 219 217 262 192 254','none',9)
+      + path('M191 232C223 219 217 262 192 254','none',4,ivory)
+      + path('M124 222H196L189 260Q161 272 131 260Z',color('teal'),4)
+      + oval(160,222,36,8,ivory,3) + oval(160,224,30,4,'#78342a')
+      + path('M147 217Q155 212 148 206T149 193M164 216Q171 209 165 202','none',4,ivory)
+      + path('M163 234L150 248H159L155 258L171 243H162Z','#ffe594');
+    const skewer = group('translate(219 229) rotate(22)',
+      path('M0 48V-152','none',8) + path('M0 48V-152','none',4,'#ffcf72')
+      + [-126,-94,-62].map((y,n)=>group(`translate(0 ${y}) rotate(${n===1?12:-4})`,
+        path('M-21-8Q-11-22 6-15Q27-19 22-1Q28 14 5 14Q-6 20-20 10Z',n===1?'#d66a2d':'#c74a21',4)
+        + path('M-12-8l-4 9M2-10l-8 18M14-7l-6 12','none',3.5,'#812909')
+        + path('M-10-9l3-1M9 3h3M13-7h3','none',3,'#ffe7a3'))).join('')
+      + path('M-14-153Q-24-161-17-167T-24-182M2-164Q-4-168 1-179','none',4,ivory));
+    const cap = path('M80 62Q96 10 174 13C228 14 247 36 276 26Q272 64 223 72L94 84Z',color('teal'),4)
+      + path('M82 68Q130 34 220 56Q238 59 229 82Q155 67 88 96Q74 88 82 68Z',fleece,4)
+      + oval(277,28,13,13,ivory,4) + star(181,37,8,ivory,0);
+    const crown = path('M116 46L99 15L138 30L160 6L182 30L221 15L204 46Q163 55 116 46Z',gold,4)
+      + oval(160,33,8,10,red,2) + both(oval(124,36,3,3,ivory));
+    function lamb(type, action, accent=red) {
+      const big = type==='fat', tiny=type==='mini';
+      const prop = {gold:ingot, fat:coin, tired:mug, bbq:skewer, tutor:brush}[type] || bell;
+      const head = skull + both(horn) + bangs + expression(type,action)
+        + (type==='tired'?cap:type==='fat'?crown:'');
+      const tilt = type==='tutor'?-4:type==='bbq'?-6:type==='tired'?5:tiny?5:0;
+      const torso = body + scarf(accent);
+      return (big?group('translate(-43.2 0) scale(1.27 1)',torso):torso)
+        + group(`rotate(${tilt} 160 130)`,both(ear) + head)
+        + prop + (type==='tutor'||type==='bbq'?bell:'')
+        + (type==='gold'||big||type==='tired'||tiny||type==='triple'?both(paw):
+          group('translate(2 5) rotate(22 105 230)',paw) + mirror(group('translate(-21 0) rotate(-24 105 230)',paw)));
+    }
+    let figure;
+    if (kind === 'triple') {
+      const little = lamb('mini','smug',color('teal'));
+      figure = group('translate(31 1) scale(.806)',lamb('triple',mood))
+        + group('translate(0 156) scale(.472)',little)
+        + mirror(group('translate(0 156) scale(.472)',little))
+        + star(160,252,10);
+    } else {
+      figure = lamb(kind,mood);
+    }
+    const accents = kind === 'triple' ? both(star(28,50,11)) : kind === 'tired' ?
+      path('M19 192L38 187L26 209L44 204M15 165L27 162L19 176L31 173','none',5,'#ffc94e')
+      : star(36,190,10) + star(12,172,4.6) + star(291,kind==='bbq'?13:17,8)
+          + (kind==='tutor'||kind==='bbq'?'':star(286,212,13) + star(306,182,5));
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="300" viewBox="0 0 320 300" role="img" aria-label="${names[kind]}" stroke-linecap="round" stroke-linejoin="round">
+      <defs>${defs}</defs>
+      <style>
+        @media (prefers-reduced-motion: no-preference) {
+          .${id}-blink {transform-box:fill-box;transform-origin:center;animation:${id}b 4.7s infinite}
+          .${id}-ear {transform-box:fill-box;transform-origin:90% 45%;animation:${id}e 4.1s ease-in-out infinite}
+          @keyframes ${id}b {0%,64%,68%,71%,75%,100%{transform:scaleY(1)}66%,73%{transform:scaleY(.06)}}
+          @keyframes ${id}e {0%,20%,38%,100%{transform:rotate(0)}25%,34%{transform:rotate(8deg)}29%{transform:rotate(-5deg)}}
+        }
+      </style>
+      ${accents}${figure}</svg>`;
+  };
+})();
+
+</script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const ico={
+ sound:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 5Q26 12 19 19',
+ mute:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M22 9L16 15',
+ pen:'M4 16L16 4Q18 2 20 4Q22 6 20 8L8 20L3 21ZM14 6L18 10M5 16L8 19',
+ gift:'M3 8H21V12H3ZM5 12V21H19V12M12 8V21M12 8C0 7 8 -4 12 8C16 -4 24 7 12 8',
+ phone:'M7 2H17Q19 2 19 4V20Q19 22 17 22H7Q5 22 5 20V4Q5 2 7 2ZM11 18H13',
+ play:'M10 8L16 12L10 16ZM21.5 12A9.5 9.5 0 1 1 2.5 12A9.5 9.5 0 1 1 21.5 12',
+ save:'M12 3V16M6 10L12 16L18 10M4 15V21H20V15',
+ undo:'M9 5L3 11L9 17M4 11H15Q21 11 21 17V19',
+ pause:'M8 5V19M16 5V19',next:'M4 12H20M14 6L20 12L14 18'
+};
+function icon(name){return '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ico[name]+'"/></svg></i>'}
+document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
+$('mascot').innerHTML=sheepArt('tutor');
+const choice=$('choices'),mat=$('easel'),art=$('art'),action=$('action'),paper=window.fuPaper;
+const books=window.cards;
+const palette=['#251719','#ffc932','#fff6ce','#13a48b','#ff9c8d','#cf271e'];
+const paintNames=['墨黑','暖金','米白','松绿','桃粉','朱红'];
+let index=0,card=books[0],diamond=true,mode='home',blind=false,zoom=false,ghost=true;
+let parts,steps=[],num=0,ratings=[],strokes=[],pen=0,width=12,base=true,score='',pointer=null,trail=[],guide=[],failures=0;
+let clock=0,playing=false,noticeTime,audio=null,sound=true,currentRun=0;
+let historyLines=[],signature='',wetFrame=0;
+let finished=new Set();
+try{finished=new Set(JSON.parse(localStorage.getItem('fu-art-v3')||'[]'))}catch{}
+const isFree=()=>mode==='free';
+const full=()=>mode==='done'||mode==='home';
+const isPlay=()=>mode==='guide'||mode==='demo';
+function notify(s){
+ clearTimeout(noticeTime);$('notice').textContent=s;$('notice').classList.add('visible');
+ noticeTime=setTimeout(()=>$('notice').classList.remove('visible'),1650)
+}
+function enableAudio(){
+ if(!sound)return;
+ try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}
+}
+function note(i,offset=0){
+ if(!sound||!audio)return;
+ const t=audio.currentTime+offset,f=[392,440,523,587,659,784,880,1047][i%8];
+ for(let k=1;k<=2;k++){
+ const osc=audio.createOscillator(),g=audio.createGain();osc.frequency.value=k*f;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(k===1?.071:.019,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.42/k);
+ osc.connect(g).connect(audio.destination);osc.start(t);osc.stop(t+.5)
+ }
+}
+$('sound').onclick=()=>{
+ sound=!sound;$('sound').setAttribute('aria-pressed',sound);$('sound').innerHTML=icon(sound?'sound':'mute');
+ if(sound){enableAudio();note(4)}else if(audio)audio.suspend().catch(()=>{})
+};
+$('portrait').onclick=()=>{
+ const on=$('studio').classList.toggle('narrow');
+ $('portrait').querySelector('span').textContent=on?'退出':'竖屏';
+ $('portrait').title=on?'退出竖屏':'切换竖屏构图';
+};
+function celebrate(){
+ const fx=$('fx');fx.replaceChildren();
+ for(let i=0;i<34;i++){
+  const star=document.createElement('b'),a=Math.random()*Math.PI*2,dist=9+Math.random()*24;
+  star.textContent=i%3?'✦':'✧';
+  star.style.cssText='--x:'+Math.cos(a)*dist+'vmin;--y:'+Math.sin(a)*dist+'vmin;animation-delay:'+Math.random()*.22+'s;color:'+(i%2?'#ffdd54':'#fffacd');
+  star.onanimationend=()=>star.remove();fx.append(star)
+ }
+ [0,2,4,5,7].forEach((n,i)=>note(n,.095*i))
+}
+const asURI=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+books.forEach((b,i)=>{
+ const btn=document.createElement('button');btn.title=b.name;
+ btn.innerHTML='<img draggable="false" alt="" src="'+asURI(paper.svg(b,b.steps.length,false,230))+'"><span>'+b.name+'</span>';
+ btn.onclick=()=>{enableAudio();note(i);home(i)};choice.append(btn)
+});
+function mark(){
+ for(const [i,btn] of [...choice.children].entries()){
+  btn.classList.toggle('won',finished.has(books[i].id));btn.setAttribute('aria-pressed',i===index)
+ }
+ $('collection').textContent='已集齐 '+finished.size+' / '+books.length;
+}
+function stop(){
+ cancelAnimationFrame(wetFrame);wetFrame=0;
+ cancelAnimationFrame(clock);currentRun++;playing=false;pointer=null;trail=[];clearTimeout(noticeTime);
+ $('notice').classList.remove('visible')
+}
+function home(i=index){
+ stop();mode='home';index=i;card=books[i];steps=card.steps;num=steps.length;blind=false;zoom=false;ghost=true;base=true;strokes=[];ratings=[];score='';
+ signature='';historyLines=[];$('action').replaceChildren();
+ $('home').hidden=false;$('work').hidden=true;
+ $('name').textContent=card.name;$('desc').textContent=card.desc;
+ $('seq').textContent='0'+(i+1)+' / 06';
+ $('diamond').setAttribute('aria-pressed',diamond);$('square').setAttribute('aria-pressed',!diamond);
+ $('blind').disabled=false;mark();render()
+}
+const tag=(id,label,cls='',symbol='')=>'<button id="'+id+'" class="'+cls+'">'+(symbol?icon(symbol):'')+label+'</button>';
+const set=(id,f)=>$(id).onclick=f;
+const pct=(a,b)=>Math.round(100*a/b);
+function begin(kind,secret=false){
+ stop();enableAudio();note(1);
+ historyLines=[];signature='';
+ mode=kind;num=0;failures=0;blind=secret;strokes=[];ratings=[];ghost=true;score='';base=kind!=='free';zoom=false;
+ $('home').hidden=true;$('work').hidden=false;$('blind').disabled=true;
+ render();
+ if(kind==='demo')showNext();else panel()
+}
+$('start').onclick=()=>begin('guide');$('demo').onclick=()=>begin('demo');$('free').onclick=()=>begin('free');
+$('diamond').onclick=()=>{diamond=true;home()};$('square').onclick=()=>{diamond=false;home()};
+$('blind').onclick=()=>{
+ const candidates=books.map((b,i)=>i).filter(i=>i!==index&&!finished.has(books[i].id));
+ const next=candidates.length?candidates[Math.floor(Math.random()*candidates.length)]:(index+1+Math.floor(Math.random()*(books.length-1)))%books.length;
+ index=next;card=books[index];steps=card.steps;begin('guide',true)
+};
+$('exit').onclick=()=>{
+ if((mode==='guide'&&num||isFree()&&strokes.length)&&!confirm('回到选图页会清空本次进度，确定返回吗？'))return;
+ home()
+};
+$('zoom').onclick=()=>{if(pointer!==null)return;zoom=!zoom;frame()};
+function frame(){
+ const z=zoom&&diamond;
+ mat.classList.toggle('loupe',z);
+ $('stationery').hidden=!diamond||z;
+ const side=parts.k*664,offset=500-side/2;
+ art.setAttribute('viewBox',z?[offset,offset,side,side].join(' '):'0 0 1000 1000');
+ $('zoom').textContent=z?'全图':'放大';$('zoom').hidden=!diamond||full()
+}
+function line(row){
+ const p=row.points;
+ if(!p.length)return '';
+ const d='M'+p.map(v=>v.x.toFixed(1)+' '+v.y.toFixed(1)).join('L')+(p.length===1?'l.1 .1':'');
+ return '<path fill="none" stroke="'+row.color+'" stroke-width="'+row.width+'" d="'+d+'"/>'
+}
+function extras(empty=false){
+ return '<defs><clipPath id="cut"><path d="'+(diamond?'M500 10L990 500L500 990L10 500Z':'M14 14H986V986H14Z')+'"/></clipPath></defs><g clip-path="url(#cut)">'+(empty?'':strokes.map(line).join(''))+'<g id="wet"></g></g>'
+}
+function sealText(value){
+ return Array.from(value.normalize('NFC')).filter(ch=>/[\p{L}\p{N}]/u.test(ch)).slice(0,4).join('')
+}
+function seal(value){
+ const chars=Array.from(sealText(value));
+ if(!chars.length)return '';
+ if(chars.length===3)chars.push('印');
+ const single=chars.length===1;
+ const pos=diamond?'translate(648 771) rotate(5) scale(.74)':'translate(914 919) rotate(5) scale(1.08)';
+ const text=chars.map((ch,i)=>{
+  const x=chars.length===4?(i<2?16:-16):0,y=single?20:(i%2?27:-5);
+  return '<text x="'+x+'" y="'+y+'">'+ch+'</text>'
+ }).join('');
+ return '<g transform="'+pos+'"><rect x="-39" y="-39" width="78" height="78" rx="7" fill="#a41b15" stroke="#ffe8a2" stroke-width="3"/><rect x="-34" y="-34" width="68" height="68" rx="4" stroke="#ffdc75" stroke-width="1.5" fill="none"/><g fill="#fff0b4" font-family="Songti SC, SimSun, serif" text-anchor="middle" font-weight="900" font-size="'+(single?55:30)+'">'+text+'</g></g>'
+}
+function editSeal(){
+ action.innerHTML='<div class="sign"><label for="signature">写下你的名字或祝福</label><input id="signature" maxlength="16" autocomplete="off" placeholder="最多四个字，如「喜气羊羊」"></div><div class="buttons">'+tag('closeSeal','取消')+tag('setSeal','盖上印章','red')+'</div>';
+ const input=$('signature');
+ input.value=signature;
+ const preview=()=>{
+  const s=sealText(input.value);
+  $('seal').innerHTML=seal(s);
+  $('setSeal').textContent=s?'盖上印章':'不盖印章';
+ };
+ input.oninput=preview;
+ set('closeSeal',()=>{render();panel()});
+ set('setSeal',()=>{
+  signature=sealText(input.value);render();panel();
+  if(signature){$('seal').setAttribute('class','stamp');note(1);note(5,.1)}
+ });
+ input.onkeydown=e=>{
+  if(e.isComposing)return;
+  if(e.key==='Enter')$('setSeal').click();
+ };
+ preview();input.focus();input.select()
+}
+function scene(final=false,animate=false){
+ const complete=full()||isFree()&&base;
+ const n=complete?steps.length:num;
+ const artWork=base?steps.slice(0,n).map((s,i)=>'<g'+(animate&&i===n-1?' class="pop"':'')+'>'+s.art+'</g>').join(''):'';
+ const under=!final&&!blind&&ghost&&!complete&&mode!=='demo'?'<g opacity="'+(isFree()?.23:.105)+'">'+steps.slice(n).map(x=>x.art).join('')+'</g>':'';
+ const dec=complete&&base?parts.ornament:'';
+ return parts.bg+dec+'<g transform="'+parts.transform+'">'+under+artWork+'</g>'+extras()+'<g id="seal">'+seal(signature)+'</g>'
+}
+function render(animate=false){
+ parts=paper.parts(card,diamond);
+ frame();
+ mat.classList.toggle('ready',mode==='home');mat.classList.toggle('active',mode==='guide'||isFree());
+ art.innerHTML=scene(false,animate)+'<g id="instruction" transform="'+parts.transform+'"></g>';
+ if(isPlay()&&num<steps.length)showPath()
+}
+function showPath(){
+ const d=steps[num].d,g=$('instruction');
+ g.innerHTML='<path d="'+d+'" stroke="#591400" stroke-width="16" opacity=".35" fill="none"/><path id="path" class="dash" d="'+d+'" fill="none" stroke="#fff1ae" stroke-width="8" stroke-dasharray="10 8"/><path id="drawing" d="'+d+'" stroke="#ffd73e" stroke-width="15" fill="none" visibility="hidden"/>';
+ const path=$('path'),len=path.getTotalLength();
+ guide=Array.from({length:81},(_,i)=>path.getPointAtLength(len*i/80));
+ const start=guide[0],end=guide.at(-1);
+ const dot='<circle r="16" fill="#ffde3a" stroke="#572412" stroke-width="4"/><circle r="5" fill="#562416"/>';
+ g.insertAdjacentHTML('beforeend','<circle cx="'+end.x+'" cy="'+end.y+'" r="10" stroke="#fff9d7" fill="#a6391c" stroke-width="4"/><g transform="translate('+start.x+' '+start.y+')"><g class="pulse">'+dot+'</g></g><circle id="pilot" r="8" fill="white" stroke="#984316" stroke-width="2"><animateMotion path="'+d+'" dur="'+Math.min(3,Math.max(1.2,len/220))+'s" repeatCount="indefinite"/></circle>');
+ $('drawing').style.strokeDasharray=len+' '+len;$('drawing').style.strokeDashoffset=len;
+}
+function coach(){
+ const s=steps[num],isEnd=mode==='done';
+ $('mode').textContent=blind&&!isEnd?'盲抽挑战':card.name;
+ $('teacher').innerHTML=sheepArt('tutor',isEnd?'smug':'happy');
+ $('progress').innerHTML=isFree()?'':steps.map((_,i)=>'<span class="'+(i<num?'past':i===num?'current':'')+'"></span>').join('');
+ $('example').innerHTML='';
+ if(isEnd){
+  $('step').textContent=score;$('stepname').textContent=card.name;
+  $('tip').textContent=card.bless;$('mode').textContent='福到啦！';return
+ }
+ if(isFree()){
+  $('step').textContent=base?'最后的点缀':'自由手绘';$('stepname').textContent=base?'添几笔':'自己画';
+  $('tip').textContent=base?'给小羊加个表情，或在红纸上签个名。':'选支笔，画出你自己的羊年福。保存时会自动隐藏底稿。';return
+ }
+ $('step').textContent=(mode==='demo'?'示范':'跟画')+'  '+String(num+1).padStart(2,'0')+' / '+steps.length;
+ $('stepname').textContent=s.name;
+ $('tip').textContent=s.tip;
+ const box=$('path').getBBox(),w=Math.max(box.width,box.height,45)+36;
+ $('example').innerHTML='<svg viewBox="'+[box.x+box.width/2-w/2,box.y+box.height/2-w/2,w,w].join(' ')+'"><path d="'+s.d+'" stroke="#c23018" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w*.054+'"/><circle cx="'+guide[0].x+'" cy="'+guide[0].y+'" r="'+w*.071+'" fill="#ffbd29" stroke="#672c13" stroke-width="'+w*.02+'"/></svg>'
+}
+function panel(){
+ coach();
+ let b='',a='';
+ if(mode==='guide'){
+  b=tag('back','撤销','','undo')+tag('assist','帮我画这笔','red','pen');
+  a=(blind?'<span>猜猜会画出什么？</span>':tag('ghost',ghost?'隐藏底稿':'显示底稿'))+'<span id="combo">从黄点沿虚线画到白圈</span>'
+ }else if(mode==='demo'){
+  b=tag('pause',playing?'暂停':'继续','',playing?'pause':'play')+tag('take','我来接着画','red','pen');
+  a=tag('restart','重新示范')+'<span>咩老师正在示范</span>'
+ }else if(isFree()){
+  b=tag('back','撤销','','undo')+tag('finish','画好了','red');
+  a=tag('width','笔宽 '+width)+(base?'':tag('ghost',ghost?'隐藏底稿':'显示底稿'))+tag('reset','清空手绘')
+ }else{
+  b=tag('more','添几笔','','pen')+tag('save','保存福画','red','save');
+  a=tag('again','再画一次')+tag('sign',signature?'改印章':'盖印章')+tag('replay','回放','','play')+tag('new','换一张','','next')
+ }
+ action.innerHTML=(isFree()?'<div class="swatches">'+palette.map((c,i)=>'<button title="'+paintNames[i]+'" aria-label="'+paintNames[i]+'" aria-pressed="'+(i===pen)+'" style="--paint:'+c+'"></button>').join('')+'</div>':'')+'<div class="buttons">'+b+'</div><div class="row minor">'+a+'</div>';
+ if($('back')){
+  $('back').disabled=!(isFree()?strokes.length:num);
+  set('back',()=>{if(isFree())strokes.pop();else{num--;ratings.pop();historyLines.pop();failures=0}render();panel()})
+ }
+ if($('ghost'))set('ghost',()=>{ghost=!ghost;render();panel()});
+ if(mode==='guide'){
+  set('assist',()=>{if(!playing){enableAudio();showNext()}});
+  if(num&&ratings.at(-1))$('combo').textContent='上一笔 '+ratings.at(-1)+' 分 · 黄点起笔';
+ }else if(mode==='demo'){
+  set('pause',()=>{if(playing){stop();render();panel()}else showNext()});
+  set('restart',()=>begin('demo'));set('take',()=>{stop();mode='guide';render();panel()})
+ }else if(isFree()){
+  [...action.querySelectorAll('.swatches button')].forEach((el,i)=>el.onclick=()=>{pen=i;panel()});
+  set('width',()=>{width=({5:12,12:24,24:38,38:5})[width];panel()});
+  set('reset',()=>{if(!strokes.length||confirm('清空这次手绘的线条吗？')){strokes=[];render();panel()}});
+  set('finish',()=>{if(!strokes.length&&!base)return notify('先画一笔吧');finish(base?score:'手绘完成')})
+ }else{
+  set('more',()=>{mode='free';render();panel()});
+  set('save',savePNG);set('again',()=>begin(base?'guide':'free'));set('new',()=>home((index+1)%books.length));
+  set('replay',replay);set('sign',editSeal)
+ }
+}
+
+// Each stroke has a target spine, spaced evenly from its first to last point.
+// Compare the whole trace, including loops and sharp turns, at the player's pace.
+const dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const smooth=t=>t*t*(3-2*t);
+function resample(points,n){
+ const length=[0];
+ for(let i=1;i<points.length;i++)length.push(length[i-1]+dist(points[i],points[i-1]));
+ let j=1;
+ const out=[];
+ for(let k=0;k<n;k++){
+  const d=length.at(-1)*k/(n-1);
+  while(j<length.length-1&&length[j]<d)j++;
+  const f=(d-length[j-1])/(length[j]-length[j-1]||1);
+  out.push({x:points[j-1].x+(points[j].x-points[j-1].x)*f,y:points[j-1].y+(points[j].y-points[j-1].y)*f})
+ }
+ return {points:out,len:length.at(-1)}
+}
+function grade(trace){
+ if(trace.length<2)return {hint:'从亮点出发，沿着虚线拖动。'};
+ const target=$('path').getTotalLength();
+ const {points,len}=resample(trace,guide.length);
+ const tolerance=clamp(target*.058+18,21,39)+(mat.clientWidth<500?12:4)+Math.min(failures,3)*6;
+ const start=dist(points[0],guide[0]),end=dist(points.at(-1),guide.at(-1));
+ if(start>tolerance*2.1&&dist(points.at(-1),guide[0])<tolerance)return {hint:'方向反啦，试着从黄点画到白圈。'};
+ if(start>tolerance*2.1)return {hint:'起笔有点远，找找发光的小黄点。'};
+ const ratio=len/target;
+ if(ratio<.44||end>tolerance*2.45)return {hint:'还差一点，沿虚线画到末端的白圈。'};
+ const nearest=(p,arr)=>arr.reduce((best,q)=>Math.min(dist(p,q),best),1e5);
+ const errors=guide.map((p,i)=>.48*dist(p,points[i])+.26*nearest(p,points)+.26*nearest(points[i],guide));
+ const mean=errors.reduce((a,b)=>a+b,0)/errors.length;
+ if(mean>tolerance*1.32||ratio>3.5)
+  return {hint:failures?(diamond&&!zoom?'试试放大画纸，或者点「帮我画这笔」。':'可以点「帮我画这笔」，看完再撤销重试。'):'慢一点，跟着移动的白点拐弯。'};
+ const error=mean*.78+(start+end)*.11+Math.min(1,Math.abs(Math.log(ratio)))*15;
+ return {score:clamp(Math.round(103-error*1.02),48,100)}
+}
+const world=p=>({x:500+(p.x-300)*parts.k,y:500+(p.y-300)*parts.k});
+const local=p=>({x:300+(p.x-500)/parts.k,y:300+(p.y-500)/parts.k});
+function paperPoint(e){
+ const box=art.getBoundingClientRect(),vb=art.viewBox.baseVal;
+ return {x:vb.x+(e.clientX-box.left)*vb.width/box.width,y:vb.y+(e.clientY-box.top)*vb.height/box.height}
+}
+function onPaper(p){
+ return diamond?Math.abs(p.x-500)+Math.abs(p.y-500)<=490:Math.max(Math.abs(p.x-500),Math.abs(p.y-500))<=486
+}
+function userRow(){
+ return {points:trail,color:isFree()?palette[pen]:'#ffe55a',width:isFree()?width:Math.max(8,13*parts.k)}
+}
+function append(e){
+ const p=paperPoint(e);
+ if(!trail.length||dist(p,trail.at(-1))>1.35)trail.push(p)
+}
+function paintWet(){
+ wetFrame=0;
+ if(pointer!==null&&$('wet'))$('wet').innerHTML=line(userRow())
+}
+mat.oncontextmenu=e=>e.preventDefault();
+mat.onpointerdown=e=>{
+ if(pointer!==null||playing||e.button!==0||!['free','guide'].includes(mode))return;
+ const p=paperPoint(e);
+ if(!onPaper(p)){notify('在红纸上落笔哦');return}
+ e.preventDefault();enableAudio();mat.setPointerCapture(e.pointerId);
+ pointer=e.pointerId;trail=[p];
+ $('notice').classList.remove('visible');
+ if($('pilot'))$('pilot').style.visibility='hidden';
+ paintWet()
+};
+mat.onpointermove=e=>{
+ if(pointer!==e.pointerId)return;
+ const batch=e.getCoalescedEvents?.();
+ if(batch?.length)batch.forEach(append);else append(e);
+ if(!wetFrame)wetFrame=requestAnimationFrame(paintWet)
+};
+function up(e){
+ if(e.pointerId!==pointer)return;
+ cancelAnimationFrame(wetFrame);wetFrame=0;pointer=null;
+ if(e.type!=='pointerup'){trail=[];render();return}
+ append(e);
+ if(isFree()){
+  strokes.push(userRow());trail=[];
+  $('wet').insertAdjacentHTML('beforebegin',line(strokes.at(-1)));$('wet').replaceChildren();
+  $('back').disabled=false;return
+ }
+ const trace=trail.map(local),result=grade(trace);trail=[];
+ if(!result.score){
+  failures++;notify(result.hint);note(0);render();
+  $('teacher').innerHTML=sheepArt('tutor','surprised');
+  if($('combo'))$('combo').textContent='再试一次 · '+steps[num].name;
+  return
+ }
+ accept(result.score,trace)
+}
+mat.onpointerup=mat.onpointercancel=mat.onlostpointercapture=up;
+mat.onclick=()=>{if(mode==='home')begin('guide')};
+function finish(msg){
+ stop();mode='done';score=msg;zoom=false;num=steps.length;
+ render(true);panel();celebrate()
+}
+function accept(points,trace){
+ const wasDemo=mode==='demo';
+ playing=false;failures=0;
+ ratings[num]=points;historyLines[num]=trace;num++;
+ note((num+1)%8);
+ if(num===steps.length){
+  const own=ratings.filter(v=>v>0);
+  const mean=own.length?Math.round(own.reduce((s,n)=>s+n,0)/own.length):0;
+  if(own.length){
+   finished.add(card.id);mark();
+   try{localStorage.setItem('fu-art-v3',JSON.stringify([...finished]))}catch{}
+  }
+  finish(own.length?(blind?'盲抽成功 · ':'')+mean+' 分 · 亲手画了 '+own.length+' 笔':'示范完成');
+  return
+ }
+ render(true);
+ if(wasDemo){showNext();return}
+ panel();
+ if(points>=94)notify(['这一笔稳！','羊气十足！','神来一笔！'][num%3])
+}
+function showNext(){
+ if(pointer!==null||!isPlay()||num>=steps.length)return;
+ const run=++currentRun;
+ playing=true;panel();
+ if(mode==='guide'){
+  for(const btn of action.querySelectorAll('button'))btn.disabled=true;
+ }
+ const path=$('path'),active=$('drawing'),len=path.getTotalLength();
+ const duration=clamp(420+len*1.45,680,1920);
+ const start=performance.now()+240;
+ $('pilot').style.visibility='hidden';
+ const cursor=document.createElementNS('http://www.w3.org/2000/svg','g');
+ cursor.innerHTML='<g transform="rotate(38)"><path d="M-10 -102H10V-27L0 0L-10 -27Z" fill="#ffcb56" stroke="#351914" stroke-width="4"/><path d="M-12 -104H12V-83H-12ZM-6 -13L0 1L6 -13Z" fill="#311d17"/><path d="M-4 -76V-32" stroke="#fff8d2" stroke-width="5"/></g>';
+ $('instruction').append(cursor);
+ function tick(t){
+  if(run!==currentRun)return;
+  const frac=smooth(clamp((t-start)/duration,0,1)),p=path.getPointAtLength(len*frac);
+  active.setAttribute('visibility','visible');active.style.strokeDashoffset=len*(1-frac);
+  cursor.setAttribute('transform','translate('+p.x+' '+p.y+')');
+  if(frac<1)clock=requestAnimationFrame(tick);
+  else accept(0,null)
+ }
+ tick(performance.now())
+}
+function replay(){
+ stop();enableAudio();
+ const run=currentRun,records=[];
+ if(base)steps.forEach((step,i)=>records.push({
+   shape:step.art,pts:(historyLines[i]||[]).map(world),d:step.d,col:'#ffdc49',size:11
+ }));
+ for(const row of strokes)records.push({pts:row.points,col:row.color,size:row.width});
+ playing=true;
+ const old=score;
+ action.innerHTML='<div class="buttons">'+tag('endMovie','结束回放','red')+'</div>';
+ $('step').textContent='正在回放';$('tip').textContent='每一笔，都是你的新年心意。';
+ const exitMovie=()=>{stop();score=old;render();panel()};
+ set('endMovie',exitMovie);
+ art.innerHTML=parts.bg+'<g id="baseplay" transform="'+parts.transform+'"></g><g id="orn"></g>'+extras(true);
+ const layer=$('baseplay'),wet=$('wet');
+ let j=0;
+ function next(){
+  if(run!==currentRun)return;
+  if(j===records.length){exitMovie();celebrate();return}
+  const r=records[j],date=performance.now(),time=clamp(10500/records.length,95,930);
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d',r.pts.length?'M'+r.pts.map(v=>v.x+' '+v.y).join('L')+(r.pts.length===1?'l.1 .1':''):r.d);
+  if(!r.pts.length)p.setAttribute('transform',parts.transform);
+  p.setAttribute('fill','none');p.setAttribute('stroke',r.col);p.setAttribute('stroke-width',r.size);
+  wet.append(p);const len=p.getTotalLength();
+  p.style.strokeDasharray=len+' '+len;
+  function tick(t){
+   if(run!==currentRun)return;
+   const f=clamp((t-date)/time,0,1);p.style.strokeDashoffset=len*(1-f);
+   if(f<1)clock=requestAnimationFrame(tick);
+   else{
+    if(r.shape){
+     p.remove();layer.insertAdjacentHTML('beforeend','<g class="pop">'+r.shape+'</g>');
+     if(j===steps.length-1)$('orn').innerHTML=parts.ornament;
+    }
+    if(j<20)note(j%8);
+    j++;next()
+   }
+  }
+  tick(date)
+ }
+ next()
+}
+async function savePNG(){
+ const name=card.name+(diamond?'·对角':'·方纸')+(mode==='home'?'·范画':'·我的福');
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="2400" viewBox="0 0 1000 1000" stroke-linejoin="round" stroke-linecap="round">'+scene(true)+'</svg>';
+ const img=new Image();
+ try{
+  img.src=asURI(svg);await img.decode();
+  const can=document.createElement('canvas');can.width=can.height=2400;
+  can.getContext('2d').drawImage(img,0,0);
+  const blob=await new Promise(resolve=>can.toBlob(resolve,'image/png'));
+  if(!blob)throw Error('PNG');
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.png';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),45000);
+  notify('已生成 2400 × 2400 福画')
+ }catch{
+  const a=document.createElement('a');a.href=asURI(svg);a.download=name+'.svg';document.body.append(a);a.click();a.remove();notify('已生成矢量福画')
+ }
+}
+$('saveSample').onclick=savePNG;
+document.addEventListener('keydown',e=>{
+ if($('signature')){
+  if(e.key==='Escape'&&!e.isComposing)$('closeSeal').click();
+  return
+ }
+ if(e.key==='Escape'&&mode!=='home'){if($('endMovie'))$('endMovie').click();else $('exit').click()}
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&$('back')&&pointer===null){e.preventDefault();$('back').click()}
+});
+home()
+})();
+
+</script>
+
+</body></html>
